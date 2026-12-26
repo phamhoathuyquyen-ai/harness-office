@@ -407,6 +407,23 @@ code,
   margin-top: 11px;
   font-size: 15px;
 }
+.ios-path {
+  background: var(--shade);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 14px;
+}
+.ios-path strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ios-path a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .manual {
   text-align: center;
   font-size: 14px;
