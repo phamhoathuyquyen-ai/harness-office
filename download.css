@@ -35,8 +35,9 @@ ol {
   margin: 0;
 }
 body {
+  zoom: var(--fit, 1);
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: var(--height, 100dvh);
   background:
     radial-gradient(ellipse 86% 42% at 50% 15%, var(--glow), transparent),
     linear-gradient(to bottom, var(--bg), var(--paper) 87%);
@@ -516,25 +517,25 @@ dialog .primary {
     text-underline-offset: 4px;
   }
 }
-@media (min-width: 780px) {
-  body {
+@media (min-width: 1060px) {
+  :root[data-layout='desktop'] body {
     display: flex;
     flex-direction: column;
     align-items: center;
     background: radial-gradient(ellipse at 24% 32%, var(--glow), transparent 49%), var(--bg);
   }
-  .top {
+  :root[data-layout='desktop'] .top {
     width: 100%;
     padding: 21px 34px 8px;
   }
-  .brand {
+  :root[data-layout='desktop'] .brand {
     font-size: 21px;
   }
-  .brand img {
+  :root[data-layout='desktop'] .brand img {
     width: 35px;
     height: 35px;
   }
-  main {
+  :root[data-layout='desktop'] main {
     width: min(100%, 1010px);
     margin: auto;
     display: grid;
@@ -543,35 +544,35 @@ dialog .primary {
     padding: 18px 30px 36px;
     column-gap: 38px;
   }
-  .intro {
+  :root[data-layout='desktop'] .intro {
     align-self: center;
     min-width: 0;
   }
-  .art {
+  :root[data-layout='desktop'] .art {
     height: 192px;
     width: 110%;
   }
-  .app-icon {
+  :root[data-layout='desktop'] .app-icon {
     width: 122px;
   }
-  canvas {
+  :root[data-layout='desktop'] canvas {
     mask-image: radial-gradient(ellipse 53% 46% at 50% 52%, #000 49%, transparent);
   }
-  h1 {
+  :root[data-layout='desktop'] h1 {
     font-size: clamp(30px, 3.3vw, 38px);
   }
-  .tagline {
+  :root[data-layout='desktop'] .tagline {
     font-size: 16px;
     line-height: 1.6;
   }
-  .desktop-qr {
+  :root[data-layout='desktop'] .desktop-qr {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 11px;
     margin-top: 24px;
   }
-  .desktop-qr img {
+  :root[data-layout='desktop'] .desktop-qr img {
     display: block;
     width: 184px;
     height: 184px;
@@ -579,15 +580,15 @@ dialog .primary {
     border: 1px solid var(--edge);
     box-shadow: var(--shadow);
   }
-  .desktop-qr strong {
+  :root[data-layout='desktop'] .desktop-qr strong {
     font-size: 17px;
   }
-  .desktop-qr p {
+  :root[data-layout='desktop'] .desktop-qr p {
     font-size: 14px;
     color: var(--muted);
     margin-top: 3px;
   }
-  .installer {
+  :root[data-layout='desktop'] .installer {
     background: var(--paper);
     width: 100%;
     margin: auto;
@@ -596,30 +597,30 @@ dialog .primary {
     padding: 27px 27px 16px;
     box-shadow: 0 18px 56px #224a980d;
   }
-  .panel-heading {
+  :root[data-layout='desktop'] .panel-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 20px;
   }
-  .panel-heading h2 {
+  :root[data-layout='desktop'] .panel-heading h2 {
     font-size: 21px;
   }
-  .panel-heading span {
+  :root[data-layout='desktop'] .panel-heading span {
     font-size: 13px;
     color: var(--muted);
   }
-  #choose-title {
+  :root[data-layout='desktop'] #choose-title {
     text-align: left;
   }
-  .choice {
+  :root[data-layout='desktop'] .choice {
     min-height: 92px;
   }
-  .web {
+  :root[data-layout='desktop'] .web {
     margin-top: 14px;
   }
-  footer {
+  :root[data-layout='desktop'] footer {
     padding: 10px 20px 24px;
     font-size: 14px;
   }

@@ -3,7 +3,7 @@ const hint=document.getElementById('browser-note')
 const address=document.getElementById('address')
 hint.hidden=!/MicroMessenger|QQ\/|Weibo|DingTalk|Lark/i.test(navigator.userAgent)
 copy.addEventListener('click',async()=>{
- const url=new URL('iphone/',document.querySelector('a.visit').href).href
+ const url=new URL('../iphone/',document.querySelector('a.visit').href).href
  try{
     await navigator.clipboard.writeText(url)
     copy.textContent='已复制链接'

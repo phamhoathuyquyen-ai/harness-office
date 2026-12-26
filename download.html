@@ -9,7 +9,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-PHeg56UUHghKVPvxOwF2BGLPS55jMEDCCVnbN2V1jsU='; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'"
     />
     <title>Harness 办公助手 · 手机下载</title>
     <meta
@@ -23,14 +23,1259 @@
     <link rel="canonical" href="https://phamhoathuyquyen-ai.github.io/harness-office/download/" />
     <link rel="apple-touch-icon" href="/harness-office/apple-touch-icon.png" />
     <link rel="icon" href="/harness-office/icon-192.png" />
-    <link rel="stylesheet" href="/harness-office/download.css" />
-    <script defer src="/harness-office/profile-install.js"></script>
-    <script type="module" src="/harness-office/download.js"></script>
+    <style>:root {
+  --ink: #142039;
+  --muted: #52627e;
+  --blue: #2559d7;
+  --paper: #fff;
+  --bg: #f6f9ff;
+  --shade: #edf3ff;
+  --edge: #dfe7f6;
+  --glow: #dce9ff;
+  --shadow: 0 10px 30px rgba(45, 91, 161, 0.08);
+  color-scheme: light dark;
+  font:
+    16px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+body {
+  zoom: var(--fit, 1);
+  min-height: 100vh;
+  min-height: var(--height, 100dvh);
+  background:
+    radial-gradient(ellipse 86% 42% at 50% 15%, var(--glow), transparent),
+    linear-gradient(to bottom, var(--bg), var(--paper) 87%);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+button,
+a,
+summary {
+  color: var(--blue);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button,
+nav a,
+.brand,
+.primary,
+.web,
+.save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  font-weight: 550;
+  transition:
+    scale 0.13s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+button:active,
+.primary:active,
+.web:active,
+.save:active {
+  scale: 0.977;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+svg {
+  flex-shrink: 0;
+  display: block;
+}
+.top {
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1112px;
+  padding: 9px 20px 0;
+  position: relative;
+  z-index: 1;
+}
+.brand {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  gap: 9px;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  box-shadow: 0 2px 7px #184ca815;
+}
+#share {
+  font-size: 15px;
+  gap: 6px;
+  padding-inline: 5px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.art {
+  width: min(100%, 560px);
+  position: relative;
+  height: clamp(144px, 20dvh, 176px);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  mask-image: linear-gradient(to bottom, #000 64%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  top: -2%;
+}
+.app-icon {
+  width: clamp(90px, 12.3dvh, 106px);
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 24%;
+  box-shadow:
+    0 12px 32px #2458ba26,
+    0 2px 4px #3968cf14;
+}
+.emblem i,
+.spark {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  color: #70a4ff;
+}
+.spark {
+  left: -26%;
+  top: 7%;
+  rotate: 8deg;
+}
+.emblem i {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #80afff;
+  right: -16%;
+  top: 14%;
+}
+.emblem i:last-child {
+  right: -24%;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  opacity: 0.7;
+}
+h1 {
+  letter-spacing: -0.9px;
+  font-size: clamp(26px, 6.9vw, 33px);
+  line-height: 1.4;
+  font-weight: 700;
+}
+.tagline {
+  margin: 6px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: 0.15px;
+}
+.desktop-qr {
+  display: none;
+}
+.installer {
+  width: min(calc(100% - 36px), 430px);
+  margin: 24px auto 0;
+}
+.panel-heading {
+  display: none;
+}
+.hint {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid #afc8ff;
+  border-radius: 17px;
+  padding: 13px 15px 4px;
+  background: var(--shade);
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+.hint svg {
+  color: var(--blue);
+  margin-top: 2px;
+}
+.hint p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.hint button {
+  font-size: 14px;
+}
+.switch {
+  background: var(--shade);
+  padding: 5px;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.switch button {
+  color: var(--muted);
+  gap: 7px;
+  font-weight: 550;
+  min-height: 44px;
+  border-radius: 14px;
+}
+.switch button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--paper);
+  box-shadow:
+    0 2px 7px #274e9c13,
+    0 1px 2px #274e9c0e;
+}
+.device {
+  background: var(--shade);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+#choose-title {
+  font-size: 15px;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 14px;
+}
+.choice {
+  display: flex;
+  gap: 13px;
+  min-height: 86px;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 19px;
+  padding: 14px 17px;
+  box-shadow: 0 4px 14px rgba(45, 91, 161, 0.035);
+  margin-bottom: 13px;
+}
+.choice span {
+  display: grid;
+  text-align: left;
+  flex: 1;
+  gap: 2px;
+  color: var(--ink);
+}
+.choice span b {
+  font-size: 18px;
+  font-weight: 600;
+}
+.choice svg:first-child {
+  width: 30px;
+  height: 30px;
+}
+.choice small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.primary {
+  width: 100%;
+  display: flex;
+  background: #275fe5;
+  color: white;
+  min-height: 56px;
+  border-radius: 18px;
+  font-size: 17px;
+  box-shadow: 0 7px 16px #265add20;
+  gap: 9px;
+  margin-top: 15px;
+  font-weight: 600;
+}
+.meta {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 9px;
+  line-height: 1.5;
+}
+ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: steps;
+  margin: 22px 4px 10px;
+}
+li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+li + li {
+  margin-top: 16px;
+}
+li b {
+  display: grid;
+  place-items: center;
+  background: var(--shade);
+  color: var(--blue);
+  font:
+    600 15px/1 'Segoe UI',
+    system-ui;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  flex: none;
+}
+h3 {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 600;
+}
+li p,
+details p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 2px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+details {
+  margin: 11px 4px 0;
+  border-bottom: 1px solid var(--edge);
+  padding: 0;
+}
+details[open] {
+  padding-bottom: 15px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  font-size: 14px;
+  min-height: 44px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] svg {
+  rotate: 180deg;
+}
+details p {
+  margin: 4px 0;
+}
+details a {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+code,
+.copy-fallback {
+  display: block;
+  word-break: break-all;
+  font-size: 13px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--shade);
+  user-select: all;
+  -webkit-user-select: all;
+}
+.copy-fallback {
+  margin-top: 10px;
+}
+.web {
+  display: flex;
+  width: 100%;
+  gap: 7px;
+  margin-top: 11px;
+  font-size: 15px;
+}
+.ios-path {
+  background: var(--shade);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 14px;
+}
+.ios-path strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ios-path a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.manual {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 19px 22px 28px;
+}
+footer span {
+  white-space: nowrap;
+}
+footer span + span::before {
+  content: ' · ';
+}
+@media (max-width: 364px) {
+  footer span {
+    display: block;
+  }
+  footer span + span::before {
+    content: '';
+  }
+}
+dialog {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 27px;
+  text-align: center;
+  padding: 27px 20px 23px;
+  width: min(400px, 92vw);
+  box-shadow: var(--shadow);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: rgba(15, 28, 53, 0.38);
+  backdrop-filter: blur(6px);
+}
+dialog h2 {
+  font-size: 20px;
+}
+dialog p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+#close {
+  position: absolute;
+  top: 14px;
+  right: 13px;
+  width: 44px;
+  color: var(--muted);
+  border-radius: 50%;
+}
+.share-code {
+  width: min(68vw, 260px);
+  height: auto;
+  display: block;
+  margin: 18px auto 0;
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+}
+.save,
+#system-share {
+  font-size: 15px;
+}
+#system-share {
+  margin-top: 8px;
+}
+dialog .primary {
+  margin-top: 7px;
+  min-height: 49px;
+}
+@media (hover: hover) {
+  .choice:hover {
+    border-color: var(--blue);
+  }
+  .primary:hover {
+    background: #1c4fcf;
+  }
+  .web:hover,
+  .save:hover,
+  #share:hover,
+  summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (min-width: 1060px) {
+  :root[data-layout='desktop'] body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: radial-gradient(ellipse at 24% 32%, var(--glow), transparent 49%), var(--bg);
+  }
+  :root[data-layout='desktop'] .top {
+    width: 100%;
+    padding: 21px 34px 8px;
+  }
+  :root[data-layout='desktop'] .brand {
+    font-size: 21px;
+  }
+  :root[data-layout='desktop'] .brand img {
+    width: 35px;
+    height: 35px;
+  }
+  :root[data-layout='desktop'] main {
+    width: min(100%, 1010px);
+    margin: auto;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr minmax(358px, 44%);
+    padding: 18px 30px 36px;
+    column-gap: 38px;
+  }
+  :root[data-layout='desktop'] .intro {
+    align-self: center;
+    min-width: 0;
+  }
+  :root[data-layout='desktop'] .art {
+    height: 192px;
+    width: 110%;
+  }
+  :root[data-layout='desktop'] .app-icon {
+    width: 122px;
+  }
+  :root[data-layout='desktop'] canvas {
+    mask-image: radial-gradient(ellipse 53% 46% at 50% 52%, #000 49%, transparent);
+  }
+  :root[data-layout='desktop'] h1 {
+    font-size: clamp(30px, 3.3vw, 38px);
+  }
+  :root[data-layout='desktop'] .tagline {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  :root[data-layout='desktop'] .desktop-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+    margin-top: 24px;
+  }
+  :root[data-layout='desktop'] .desktop-qr img {
+    display: block;
+    width: 184px;
+    height: 184px;
+    border-radius: 19px;
+    border: 1px solid var(--edge);
+    box-shadow: var(--shadow);
+  }
+  :root[data-layout='desktop'] .desktop-qr strong {
+    font-size: 17px;
+  }
+  :root[data-layout='desktop'] .desktop-qr p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  :root[data-layout='desktop'] .installer {
+    background: var(--paper);
+    width: 100%;
+    margin: auto;
+    border: 1px solid var(--edge);
+    border-radius: 29px;
+    padding: 27px 27px 16px;
+    box-shadow: 0 18px 56px #224a980d;
+  }
+  :root[data-layout='desktop'] .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  :root[data-layout='desktop'] .panel-heading h2 {
+    font-size: 21px;
+  }
+  :root[data-layout='desktop'] .panel-heading span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  :root[data-layout='desktop'] #choose-title {
+    text-align: left;
+  }
+  :root[data-layout='desktop'] .choice {
+    min-height: 92px;
+  }
+  :root[data-layout='desktop'] .web {
+    margin-top: 14px;
+  }
+  :root[data-layout='desktop'] footer {
+    padding: 10px 20px 24px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 779px) and (min-width: 550px) {
+  canvas {
+    mask-image: radial-gradient(ellipse 52% 49% at 50% 52%, #000 50%, transparent);
+  }
+}
+@media (max-height: 710px) and (max-width: 779px) {
+  .top {
+    padding-top: 4px;
+  }
+  .art {
+    height: 120px;
+  }
+  .app-icon {
+    width: 82px;
+  }
+  .installer {
+    margin-top: 17px;
+  }
+  .primary {
+    min-height: 50px;
+    margin-top: 11px;
+  }
+  ol {
+    margin-top: 15px;
+  }
+  li + li {
+    margin-top: 10px;
+  }
+  details {
+    margin-top: 8px;
+  }
+  .tagline {
+    margin-top: 2px;
+  }
+}
+@media (max-width: 360px) {
+  .installer {
+    width: calc(100% - 28px);
+  }
+  .tagline {
+    font-size: 14px;
+  }
+  .switch button {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .device {
+    padding-inline: 4px;
+  }
+  .choice {
+    padding-inline: 12px;
+  }
+  footer {
+    font-size: 12px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eff5ff;
+    --muted: #b3c0db;
+    --paper: #172033;
+    --bg: #0e1422;
+    --shade: #233251;
+    --blue: #96baff;
+    --edge: #34415e;
+    --glow: #1c3359;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  }
+  .hint {
+    border-color: var(--edge);
+  }
+  .primary {
+    background: #315fdf;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+</style>
+    <script async src="/harness-office/profile-install.js"></script>
+    <script type="module">{
+	let e = document.documentElement, t = navigator.userAgent || "", n = navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches, r = /Android|iPhone|iPod|iPad|Mobile|HarmonyOS|OpenHarmony|Windows Phone/i.test(t) || navigator.userAgentData?.mobile === !0 || n && /Macintosh/.test(t), i = /\/m\/(?:index\.html)?$/.test(location.pathname) || new URLSearchParams(location.search).get("mobile") === "1", a = 0, o = 0, s = 1, c = () => {
+		let t = window.visualViewport, c = e.clientWidth || innerWidth;
+		if (!c) return;
+		let l = innerHeight, u = Math.abs(c - a) > 3, d = document.activeElement?.matches("textarea,input,[contenteditable=true]");
+		(u || !d && l > o) && (o = l);
+		let f = o > c, p = o / c >= 1.62 && c >= 600, m = screen.width || c, h = m <= 555 && c > m * 1.27, g = !i && !r && !n && c >= 1060 && !f && matchMedia("(hover:hover) and (pointer:fine)").matches, _ = g ? "desktop" : "mobile";
+		e.dataset.layout !== _ && (e.dataset.layout = _), (u || !d) && (s = !g && c > 555 && (h && f || p || f && i && c >= 900 && o / c > 1.4) ? Math.min(4, c / (h && m >= 300 ? m : 390)) : 1, a = c), e.style.setProperty("--fit", String(s)), e.toggleAttribute("data-fitted", s > 1.01);
+		let v = c / s;
+		if (e.toggleAttribute("data-narrow", v < 370), e.toggleAttribute("data-tiny", v < 340), t && t.scale > 1.05) return;
+		let y = (t?.height || l) / s;
+		e.style.setProperty("--height", y + "px"), e.style.setProperty("--top", (t?.offsetTop || 0) / s + "px"), e.toggleAttribute("data-compact", y < 700), e.toggleAttribute("data-short", y < 510);
+	};
+	c(), window.addEventListener("resize", c, { passive: !0 }), window.addEventListener("pageshow", c), window.visualViewport?.addEventListener("resize", c, { passive: !0 }), window.visualViewport?.addEventListener("scroll", c, { passive: !0 });
+}
+// node_modules/motion-dom/dist/es/animation/GroupAnimation.mjs
+var ee = class {
+	constructor(e) {
+		this.stop = () => {
+			for (let e of this.animations) e.stop();
+		};
+		let t = /* @__PURE__ */ new Set();
+		for (let n of e) n && t.add(n.grouped || n);
+		this.animations = [...t];
+	}
+	get finished() {
+		return Promise.all(this.animations.map((e) => e.finished));
+	}
+	getAll(e) {
+		return this.animations[0][e];
+	}
+	attachTimeline(e) {
+		let t = this.animations.map((t) => t.attachTimeline(e));
+		return () => {
+			t.forEach((e, t) => {
+				e && e(), this.animations[t].stop();
+			});
+		};
+	}
+	get time() {
+		return this.getAll("time");
+	}
+	set time(e) {
+		for (let t of this.animations) t.time = e;
+	}
+	get speed() {
+		return this.getAll("speed");
+	}
+	set speed(e) {
+		for (let t of this.animations) t.speed = e;
+	}
+	get state() {
+		return this.getAll("state");
+	}
+	get startTime() {
+		return this.getAll("startTime");
+	}
+	get duration() {
+		return L(this.animations, "duration");
+	}
+	get iterationDuration() {
+		return L(this.animations, "iterationDuration");
+	}
+	play() {
+		for (let e of this.animations) e.play();
+	}
+	pause() {
+		for (let e of this.animations) e.pause();
+	}
+	cancel() {
+		for (let e of this.animations) e.cancel();
+	}
+	complete() {
+		for (let e of this.animations) e.complete();
+	}
+};
+function L(e, t) {
+	let n = 0;
+	for (let r = 0; r < e.length; r++) {
+		let i = e[r][t];
+		i !== null && i > n && (n = i);
+	}
+	return n;
+}
+// node_modules/motion-dom/dist/es/animation/GroupAnimationWithThen.mjs
+var R = class extends ee {
+	then(e, t) {
+		return this.finished.finally(e).then(() => {});
+	}
+}, U = () => {};
+typeof process < "u" && process.env.NODE_ENV !== "production" && (U = (e, t, n) => {
+	if (!e) throw Error(n ? `${t}. For more information and steps for solving, visit https://motion.dev/troubleshooting/${n}` : t);
+});
+// node_modules/motion-utils/dist/es/global-config.mjs
+var i = {}, 
+// node_modules/motion-utils/dist/es/noop.mjs
+a = /*#__NO_SIDE_EFFECTS__*/ (e) => e, 
+// node_modules/motion-utils/dist/es/time-conversion.mjs
+o = /*#__NO_SIDE_EFFECTS__*/ (e) => e * 1e3, s = /*#__NO_SIDE_EFFECTS__*/ (e) => e / 1e3, 
+// node_modules/motion-utils/dist/es/easing/utils/is-bezier-definition.mjs
+c = /*#__NO_SIDE_EFFECTS__*/ (e) => Array.isArray(e) && typeof e[0] == "number", 
+// node_modules/motion-dom/dist/es/frameloop/frame-data.mjs
+l = {
+	delta: 0,
+	timestamp: 0,
+	isProcessing: !1
+}, 
+// node_modules/motion-dom/dist/es/frameloop/sync-time.mjs
+u;
+function d() {
+	u = void 0;
+}
+var f = {
+	now: () => (u === void 0 && f.set(l.isProcessing || i.useManualTiming ? l.timestamp : performance.now()), u),
+	set: (e) => {
+		u = e, queueMicrotask(d);
+	}
+}, 
+// node_modules/motion-dom/dist/es/render/dom/is-css-var.mjs
+p = (e) => e.startsWith("--"), m = (e, t, n) => e.animate(t, n);
+// node_modules/motion-dom/dist/es/animation/keyframes/get-final.mjs
+function h(e, { repeat: t, repeatType: n = "loop" }, r, i = 1) {
+	let a, o, s = 0;
+	for (let t = 0; t < e.length; t++) {
+		let n = e[t];
+		n !== null && (s++ || (a = n), o = n);
+	}
+	let c = i < 0 || t && n !== "loop" && t % 2 == 1 ? 0 : s - 1;
+	return !c || r === void 0 ? c ? o : a : r;
+}
+// node_modules/motion-dom/dist/es/animation/waapi/utils/linear.mjs
+var g = (e, t, n = 10) => {
+	let r = "", i = Math.max(Math.round(t / n), 2);
+	for (let t = 0; t < i; t++) r += Math.round(e(t / (i - 1)) * 1e4) / 1e4 + ", ";
+	return `linear(${r.substring(0, r.length - 2)})`;
+};
+// node_modules/motion-dom/dist/es/animation/utils/notify-inspector.mjs
+function _(e, t) {
+	return {
+		kind: e,
+		animation: t,
+		timestamp: f.now(),
+		frameTimestamp: l.timestamp,
+		frameIsProcessing: l.isProcessing
+	};
+}
+// node_modules/motion-dom/dist/es/animation/utils/WithPromise.mjs
+var v = class {
+	constructor() {
+		this.isResolved = !1;
+	}
+	get finished() {
+		return this._finished ||= this.isResolved ? Promise.resolve() : new Promise((e) => {
+			this._resolve = e;
+		});
+	}
+	updateFinished() {
+		this._finished = this._resolve = void 0, this.isResolved = !1;
+	}
+	notifyFinished() {
+		this.isResolved = !0, this._resolve?.();
+	}
+	then(e, t) {
+		return this.finished.then(e, t);
+	}
+}, 
+// node_modules/motion-dom/dist/es/utils/supports/flags.mjs
+y = {};
+// node_modules/motion-dom/dist/es/utils/supports/memo.mjs
+function e(e, t) {
+	let n = /* @__PURE__ */ (
+	// node_modules/motion-utils/dist/es/memo.mjs
+	function(e) {
+		let t;
+		return () => (t === void 0 && (t = e()), t);
+	})(e);
+	return () => y[t] ?? n();
+}
+// node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs
+var te = /* @__PURE__ */ e(() => window.ScrollTimeline !== void 0, "scrollTimeline");
+// node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs
+function ne(e) {
+	for (let t = 1; t < e.length; t++) e[t] ?? (e[t] = e[t - 1]);
+}
+// node_modules/motion-dom/dist/es/animation/waapi/easing/cubic-bezier.mjs
+var b = ([e, t, n, r]) => `cubic-bezier(${e}, ${t}, ${n}, ${r})`, 
+// node_modules/motion-dom/dist/es/animation/waapi/easing/supported.mjs
+x = {
+	linear: "linear",
+	ease: "ease",
+	easeIn: "ease-in",
+	easeOut: "ease-out",
+	easeInOut: "ease-in-out",
+	circIn: /*@__PURE__*/ b([
+		0,
+		.65,
+		.55,
+		1
+	]),
+	circOut: /*@__PURE__*/ b([
+		.55,
+		0,
+		1,
+		.45
+	]),
+	backIn: /*@__PURE__*/ b([
+		.31,
+		.01,
+		.66,
+		-.59
+	]),
+	backOut: /*@__PURE__*/ b([
+		.33,
+		1.53,
+		.69,
+		.99
+	])
+}, 
+// node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs
+S = /*@__PURE__*/ e(() => {
+	try {
+		document.createElement("div").animate({ opacity: 0 }, { easing: "linear(0, 1)" });
+	} catch {
+		return !1;
+	}
+	return !0;
+}, "linearEasing");
+// node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs
+function C(e, t) {
+	if (e) return typeof e == "function" ? S() ? g(e, t) : "ease-out" : /* @__PURE__ */ c(e) ? b(e) : Array.isArray(e) ? e.map((e) => C(e, t) || x.easeOut) : x[e];
+}
+// node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs
+function w(e, t, n, { delay: r = 0, duration: i = 300, repeat: a = 0, repeatType: o, ease: s = "easeOut", times: c } = {}, l) {
+	let u = { [t]: n };
+	c && (u.offset = c);
+	let d = C(s, i);
+	Array.isArray(d) && (u.easing = d);
+	let f = {
+		delay: r,
+		duration: i,
+		easing: Array.isArray(d) ? "linear" : d,
+		fill: "both",
+		iterations: a + 1,
+		direction: o === "reverse" ? "alternate" : "normal"
+	};
+	return l && (f.pseudoElement = l), m(e, u, f);
+}
+// node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs
+function T({ type: e, ...t }) {
+	return typeof e == "function" && "applyToOptions" in e && S() ? e.applyToOptions(t) : (t.duration ??= 300, t.ease ??= "easeOut", t);
+}
+// node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs
+var E = class extends v {
+	constructor(e) {
+		if (super(), this.finishedTime = null, this.isStopped = !1, this.manualStartTime = null, !e) return;
+		let { element: t, name: n, keyframes: r, pseudoElement: i, allowFlatten: a = !1, finalKeyframe: o, onComplete: s } = e;
+		this.isPseudoElement = !!i, this.allowFlatten = a, this.options = e, typeof process < "u" && process.env.NODE_ENV !== "production" && U(typeof e.type != "string", "Mini animate() doesn't support \"type\" as a string.", "mini-spring");
+		let c = T(e);
+		this.animation = w(t, n, r, c, i), c.autoplay === !1 && this.animation.pause(), this.animation.onfinish = this.onFinish = () => {
+			if (this.animation.onfinish = null, this.finishedTime = this.time, !i) {
+				let e = h(r, this.options, o, this.speed);
+				this.updateMotionValue?.(e), (
+				// node_modules/motion-dom/dist/es/effects/style/output.mjs
+				function(e, t, n) {
+					p(t) ? e.style.setProperty(t, n) : e.style[t] = n;
+				})(t, n, e), this.animation.cancel();
+			}
+			s?.(), this.notifyFinished();
+		}, function(e, t, n) {
+			let r = globalThis.__MOTION_INSPECT__;
+			if (r) try {
+				r({
+					..._("animation-start", e),
+					options: n ? {
+						...t,
+						...n
+					} : t
+				});
+			} catch {}
+		}(this, e, c);
+	}
+	play() {
+		this.isStopped || (this.manualStartTime = null, this.animation.onfinish = this.onFinish, this.animation.play(), this.state === "finished" && this.updateFinished());
+	}
+	pause() {
+		this.animation.pause();
+	}
+	complete() {
+		this.isStopped || (this.animation.onfinish = this.onFinish), this.animation.finish?.();
+	}
+	cancel() {
+		this.animation.onfinish = null;
+		try {
+			this.animation.cancel();
+		} catch {}
+	}
+	stop() {
+		this.isStopped || (this.isStopped = !0, this.state !== "idle" && this.finishedTime === null && (this.updateMotionValue ? this.updateMotionValue() : this.commitStyles(), this.isPseudoElement || this.cancel()));
+	}
+	commitStyles() {
+		let e = this.options?.element;
+		!this.isPseudoElement && e?.isConnected && this.animation.commitStyles?.();
+	}
+	get duration() {
+		let e = this.animation.effect?.getComputedTiming?.().duration || 0;
+		return /* @__PURE__ */ s(Number(e));
+	}
+	get iterationDuration() {
+		let { delay: e = 0 } = this.options || {};
+		return this.duration + /* @__PURE__ */ s(e);
+	}
+	get time() {
+		return /* @__PURE__ */ s(Number(this.animation.currentTime) || 0);
+	}
+	set time(e) {
+		let t = this.finishedTime !== null;
+		this.manualStartTime = null, this.finishedTime = null, this.animation.currentTime = /* @__PURE__ */ o(e), t && (this.animation.pause(), this.updateFinished());
+	}
+	get speed() {
+		return this.animation.playbackRate;
+	}
+	set speed(e) {
+		e < 0 && (this.finishedTime = null), this.animation.playbackRate = e;
+	}
+	get state() {
+		return this.finishedTime === null ? this.animation.playState : "finished";
+	}
+	get startTime() {
+		return this.manualStartTime ?? Number(this.animation.startTime);
+	}
+	set startTime(e) {
+		this.manualStartTime = this.animation.startTime = e;
+	}
+	attachTimeline({ timeline: e, onAttach: t, observe: n }) {
+		return this.allowFlatten && this.animation.effect?.updateTiming({ easing: "linear" }), this.animation.onfinish = this.onFinish = null, e && te() ? (this.animation.timeline = e, t?.(this.animation), a) : n(this);
+	}
+}, 
+// node_modules/motion-dom/dist/es/animation/utils/active-animations.mjs
+D = /* @__PURE__ */ new WeakMap(), re = (e, t = "") => `${e}:${t}`;
+function ie(e) {
+	let t = D.get(e);
+	return t || (t = /* @__PURE__ */ new Map(), D.set(e, t)), t;
+}
+// node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs
+function O(e, t) {
+	let n = e?.[t] ?? e?.default ?? e;
+	return n === e ? n : (
+	// node_modules/motion-dom/dist/es/animation/utils/resolve-transition.mjs
+	function(e, t) {
+		if (e?.inherit && t) {
+			let { inherit: n, ...r } = e;
+			return {
+				...t,
+				...r
+			};
+		}
+		return e;
+	})(n, e);
+}
+// node_modules/motion-dom/dist/es/animation/waapi/utils/px-values.mjs
+var k = /* @__PURE__ */ new Set(/* @__PURE__ */ "borderWidth.borderTopWidth.borderRightWidth.borderBottomWidth.borderLeftWidth.borderRadius.borderTopLeftRadius.borderTopRightRadius.borderBottomRightRadius.borderBottomLeftRadius.width.maxWidth.height.maxHeight.top.right.bottom.left.inset.insetBlock.insetBlockStart.insetBlockEnd.insetInline.insetInlineStart.insetInlineEnd.padding.paddingTop.paddingRight.paddingBottom.paddingLeft.paddingBlock.paddingBlockStart.paddingBlockEnd.paddingInline.paddingInlineStart.paddingInlineEnd.margin.marginTop.marginRight.marginBottom.marginLeft.marginBlock.marginBlockStart.marginBlockEnd.marginInline.marginInlineStart.marginInlineEnd.fontSize.backgroundPositionX.backgroundPositionY".split("."));
+// node_modules/motion-dom/dist/es/animation/keyframes/utils/apply-px-defaults.mjs
+function A(e, t) {
+	for (let n = 0; n < e.length; n++) typeof e[n] == "number" && k.has(t) && (e[n] = e[n] + "px");
+}
+// node_modules/motion-dom/dist/es/scope/active.mjs
+var j = {};
+// node_modules/motion-dom/dist/es/render/dom/style-computed.mjs
+function M(e, t) {
+	let n = window.getComputedStyle(e);
+	return p(t) ? n.getPropertyValue(t) : n[t];
+}
+var N = /*@__PURE__*/ ((e) => function(t, n, r) {
+	return new R((
+	// node_modules/framer-motion/dist/es/animation/animators/waapi/animate-elements.mjs
+	function(e, t, n, r) {
+		let i = [];
+		return function(e, t, n, r, i) {
+			if (t == null) return;
+			let a = (
+			// node_modules/motion-dom/dist/es/utils/resolve-elements.mjs
+			function(e, t, n) {
+				if (e == null) return [];
+				if (e instanceof EventTarget) return [e];
+				if (typeof e == "string") {
+					let t = (j.current?.root || document).querySelectorAll(e);
+					return t ? Array.from(t) : [];
+				}
+				return Array.from(e).filter((e) => e != null);
+			})(t, i), s = a.length;
+			typeof process < "u" && process.env.NODE_ENV !== "production" && U(!!s, "No valid elements provided.", "no-valid-elements");
+			for (let t = 0; t < s; t++) {
+				let i = a[t], c = { ...r };
+				typeof c.delay == "function" && (c.delay = c.delay(t, s));
+				for (let t in n) {
+					let r = n[t];
+					Array.isArray(r) || (r = [r]);
+					let a = { ...O(c, t) };
+					a.duration &&= /* @__PURE__ */ o(a.duration), a.delay &&= /* @__PURE__ */ o(a.delay);
+					let s = ie(i), l = re(t, a.pseudoElement || ""), u = s.get(l);
+					u && u.stop(), e.push({
+						map: s,
+						key: l,
+						unresolvedKeyframes: r,
+						options: {
+							...a,
+							element: i,
+							name: t,
+							allowFlatten: !c.type && !c.ease
+						}
+					});
+				}
+			}
+		}(i, e, t, n, r), function(e) {
+			for (let t = 0; t < e.length; t++) {
+				let { unresolvedKeyframes: n, options: r } = e[t], { element: i, name: a, pseudoElement: o } = r;
+				!o && n[0] === null && (n[0] = M(i, a)), ne(n), A(n, a), !o && n.length < 2 && n.unshift(M(i, a)), r.keyframes = n;
+			}
+			let t = [];
+			for (let n = 0; n < e.length; n++) {
+				let { map: r, key: i, options: a } = e[n], o = new E(a);
+				r.set(i, o), o.finished.finally(() => r.delete(i)), t.push(o);
+			}
+			return t;
+		}(i);
+	})(t, n, r, e));
+})(), 
+// download/client.mjs
+{ os: P, embedded: F, wechat: I, ipad: t, harmony: n } = (
+// download/platform.mjs
+function({ userAgent: e = "", platform: t = "", userAgentData: n = {}, maxTouchPoints: r = 0 } = {}) {
+	let i = String(e), a = String(n?.platform || t).toLowerCase(), o = /MicroMessenger|WeChat|Weixin|(?:^|\s)QQ\/|Weibo|DingTalk|Lark|Feishu/i.test(i), s = /MicroMessenger|WeChat|Weixin/i.test(i), c = /iPad/i.test(i) || r > 1 && (/^mac/i.test(a) || /Macintosh/i.test(i)), l = c || /\biPhone\b|\biPod\b/i.test(i) || /^ios$|^ip(?:hone|od|ad)/.test(a), u = /OpenHarmony|HarmonyOS NEXT/i.test(i), d = !u && !/Windows Phone/i.test(i) && (/Android/i.test(i) || a === "android");
+	return {
+		os: l ? "ios" : d ? "android" : null,
+		embedded: o,
+		wechat: s,
+		ipad: c,
+		harmony: u
+	};
+})(navigator), z = matchMedia("(prefers-reduced-motion: reduce)"), B = (e) => document.querySelector(e), V = (e) => [...document.querySelectorAll(e)], H = document.querySelector("link[rel=\"canonical\"]").href;
+function r() {
+	let e = document.documentElement.dataset.layout !== "desktop";
+	for (let t of V("a.web, a.brand, .ios-path a, #ios details a:not([target])")) {
+		let n = new URL("./", document.querySelector("link[rel=\"apple-touch-icon\"]").href);
+		t.href = e ? new URL("m/", n).href : n.href;
+	}
+}
+r(), window.addEventListener("resize", r);
+var W = B("dialog"), G = V("[data-os]"), K, q;
+function J(e) {
+	if (["ios", "android"].includes(e)) {
+		B("#choices").hidden = !0, B("#selected").hidden = !1, B(".switch").hidden = !1, B("#manual").hidden = !0;
+		for (let t of G) {
+			let n = t.dataset.os;
+			t.setAttribute("aria-pressed", String(n === e)), t.querySelector(".device").hidden = P !== n, B("#" + n).hidden = n !== e;
+		}
+		F && (B("#hint").hidden = !1, B("#hint-title").textContent = "请用" + (e === "ios" ? " Safari " : "系统浏览器") + "打开下载页", B("#hint-body").textContent = (I ? "点微信右上角「…」，" : "点右上角菜单，") + "选择「在浏览器打开」，也可以复制链接后粘贴到浏览器。"), e !== K && !z.matches && N(B("#" + e), {
+			opacity: [.55, 1],
+			transform: ["translateY(5px)", "translateY(0)"]
+		}, { duration: .2 }), K = e;
+	}
+}
+t && (B("#apple-name").textContent = "iPad", B("#ios-file span").textContent = "下载 iPad 桌面图标"), P ? J(P) : n ? (B("#choose-title").textContent = "鸿蒙系统请先确认是否支持安卓 APK", B("#manual").textContent = "不兼容 APK 的机型可以直接使用网页版。", B("#manual").hidden = !1) : matchMedia("(max-width: 760px)").matches && (B("#choose-title").textContent = "未识别出手机系统，请手动选择");
+for (let e of V("[data-choice]")) e.addEventListener("click", (t) => {
+	t.ctrlKey || t.metaKey || t.shiftKey || t.altKey || t.button !== 0 || (t.preventDefault(), J(e.dataset.choice), B("[data-os=\"" + e.dataset.choice + "\"]").focus({ preventScroll: !0 }));
+});
+for (let e of G) e.addEventListener("click", () => J(e.dataset.os));
+for (let e of V(".pane .primary")) e.addEventListener("click", () => {
+	F && B("#hint").scrollIntoView({
+		block: "nearest",
+		behavior: z.matches ? "instant" : "smooth"
+	});
+});
+function Y() {
+	typeof W.close == "function" ? W.close() : W.removeAttribute("open");
+}
+B("#share").hidden = !1, B("#share").addEventListener("click", function() {
+	typeof W.showModal == "function" ? W.showModal() : W.setAttribute("open", ""), z.matches || N(W, {
+		opacity: [.6, 1],
+		transform: ["translateY(15px) scale(.98)", "translateY(0) scale(1)"]
+	}, { duration: .24 });
+}), B("#close").addEventListener("click", Y), W.addEventListener("click", (e) => {
+	let t = W.getBoundingClientRect();
+	(e.clientX < t.left || e.clientX > t.right || e.clientY < t.top || e.clientY > t.bottom) && Y();
+}), navigator.share && (B("#system-share").hidden = !1, B("#system-share").addEventListener("click", async () => {
+	try {
+		await navigator.share({
+			title: "Harness 办公助手",
+			url: H
+		});
+	} catch (e) {
+		e.name !== "AbortError" && X(W);
+	}
+}));
+function X(e) {
+	let t = e.querySelector(".copy-fallback");
+	t.hidden = !1, t.textContent = H, t.scrollIntoView({ block: "nearest" });
+	let n = document.createRange();
+	n.selectNodeContents(t);
+	let r = window.getSelection();
+	r.removeAllRanges(), r.addRange(n);
+}
+for (let e of V("[data-copy]")) {
+	let t = e.querySelector("span") || e, n = t.textContent, r;
+	e.addEventListener("click", async () => {
+		try {
+			await navigator.clipboard.writeText(H), t.textContent = "链接已复制";
+		} catch {
+			X(e.closest("dialog") || B(".installer")), t.textContent = "长按下方网址复制";
+		}
+		clearTimeout(r), r = setTimeout(() => t.textContent = n, 2500);
+	});
+}
+var Z = B("canvas"), Q = Z.getContext("2d");
+function $() {
+	let e = Z.clientWidth, t = Z.clientHeight, n = Math.min(devicePixelRatio || 1, 2);
+	if (e && t && Q) {
+		Z.width = e * n, Z.height = t * n, Q.scale(n, n);
+		for (let n = 0; n < 2; n++) for (let r = 0; r < 18; r++) {
+			let i = r / 18;
+			Q.fillStyle = "rgba(" + (n ? "59,155,251," : "65,107,248,") + (.34 * (1 - i) ** 1.9 + .014) + ")", Q.beginPath();
+			for (let r = 0; r < e; r += 4.1) {
+				let a = n ? 1 - r / e : r / e, o = t * (.57 + .16 * Math.sin(5.6 * a + 1.4 * i - .8) - .26 * Math.exp(-((a - .11) ** 2) / .037) + i * .36 + .025 * Math.sin(a * 14 + n)), s = 1.14 - .59 * i;
+				Q.moveTo(r + s, o), Q.arc(r, o, s, 0, 6.2832);
+			}
+			Q.fill();
+		}
+	}
+}
+$(), window.addEventListener("resize", () => {
+	clearTimeout(q), q = setTimeout($, 100);
+}), z.matches || N(B(".emblem"), { transform: [
+	"translateY(7px) scale(.96)",
+	"translateY(-3px) scale(1.015)",
+	"translateY(0) scale(1)"
+] }, { duration: .62 });</script>
   </head>
   <body>
     <header class="top">
       <a class="brand" href="/harness-office/" aria-label="打开 Harness 网页版"
-        ><img src="/harness-office/apple-touch-icon.png" alt="" />Harness</a
+        ><img src="data:image/png;base64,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DrDo9mvt94E15uoxuyYsq6Hkvp72kLVzl+Jgz6VUoJ9XU/xZWBq0fJeod5432GxOliuR1yL79taT92n0BtuXpr+fG7xD5Z1YyPiw+H6Wuaq/n1X9v5nV/hF1+86pVVoPuJB84/LmKzTacnzW5yx4nIkzLFa98QT1qJy2+iizQomCszQOtFxMSm56z+MW8+St0W+RvMPwwk4WLfWJrRmfvOZVrytsrqqT9D6Lq3GwqwgKNDlN3+mxAH5HJbW0XAQsVy3fpdt9gTp1y3DpgbGwhIrfre0f7ngnzoCwhqJSvc3BTZWMnpDQwItFIJbF/2Z8+o6tj99N/9ht5seIbEV5lQSe15AIDvPMIihb7wALURu05qU3P3xt4/ek0aMlm5ucZ2Gpb6dV+S6o5nNr+1pwtL7Be4cex8LeM3EE7MSZuabx+HV9Hf6JAYTgcIm2X3BdqwwuFtUcLL6bVvWtuaZWvaqQ4sXjG/f2b24/a/CO4GZhx+EngrRcmIecPYJkE1c2JOxU7r+gvXxP//C14cUHY0Wt6X216elb462nVO4pdc/ZArD4dmpVtxlVjSopjk/dicOcv1/SAXEa6bDovKLVzVyf3UQsV4sRS2WTE+QOs/h2auW3UyszDki02dj9ONiXYzSieRu0+G0RMVjInWTxfWBN+MZGpYb9xj8uN6QVNI+JkdnLYmhY9YELKj4vOf96cZiX2AtKDAOXqB1hscDVLHrMrtl9xsq6uLyZ+fsZdeCiel1BU2S2YkaSbHhk7eCF1d7zPvn9Vj1ySc2MRFn8dsXOYmXJPe27T3b3mnylOMz5KGfCt2rtOhNHqJYLniy+n1UTEFn34F/Pa87weBzmXLxvHBWncj0LK0sXgR1Y9JhdnXVY6bm7rF0BBwBQRjhyjRoeq3Qfi9ovZiIzV8lfV0pxwvnV4TCHMqKDVyj/mGYhWNQ7zGJ6kvzaQ9vrp10vksZhjtEEJWWGsE3qvgs6nIkjNotugdXz0hR/PZP6485fNQ5LquVMbrFuYlIzLxZBjrMYEyPLL1Z9qveczXVx4kk4LKlWMCf+1C/NVfqEtS+BO9aJY9kW6b+gNnxj44GLmnLPeSJN7HgkDksYBipq6cv3qW2nNJFblOPiG3zD5DZZ9AuuGx1TH5TWsCK/Ka9YfeWBvrKOluxKlBvj2TisxkRDfRPzpsp076XhcbnxxYfWel1pqm2gpbn/Kc10QRwkQoXgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgAVz+Dx5vcv0pzRH9AAAAAElFTkSuQmCC" alt="" />Harness</a
       >
       <button type="button" id="share" hidden><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"></path></svg> 分享</button>
     </header>
@@ -39,14 +1284,14 @@
         <div class="art" aria-hidden="true">
           <canvas></canvas>
           <div class="emblem">
-            <img class="app-icon" src="/harness-office/icon-192.png" width="106" height="106" alt="" />
+            <img class="app-icon" src="data:image/png;base64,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DrDo9mvt94E15uoxuyYsq6Hkvp72kLVzl+Jgz6VUoJ9XU/xZWBq0fJeod5432GxOliuR1yL79taT92n0BtuXpr+fG7xD5Z1YyPiw+H6Wuaq/n1X9v5nV/hF1+86pVVoPuJB84/LmKzTacnzW5yx4nIkzLFa98QT1qJy2+iizQomCszQOtFxMSm56z+MW8+St0W+RvMPwwk4WLfWJrRmfvOZVrytsrqqT9D6Lq3GwqwgKNDlN3+mxAH5HJbW0XAQsVy3fpdt9gTp1y3DpgbGwhIrfre0f7ngnzoCwhqJSvc3BTZWMnpDQwItFIJbF/2Z8+o6tj99N/9ht5seIbEV5lQSe15AIDvPMIihb7wALURu05qU3P3xt4/ek0aMlm5ucZ2Gpb6dV+S6o5nNr+1pwtL7Be4cex8LeM3EE7MSZuabx+HV9Hf6JAYTgcIm2X3BdqwwuFtUcLL6bVvWtuaZWvaqQ4sXjG/f2b24/a/CO4GZhx+EngrRcmIecPYJkE1c2JOxU7r+gvXxP//C14cUHY0Wt6X216elb462nVO4pdc/ZArD4dmpVtxlVjSopjk/dicOcv1/SAXEa6bDovKLVzVyf3UQsV4sRS2WTE+QOs/h2auW3UyszDki02dj9ONiXYzSieRu0+G0RMVjInWTxfWBN+MZGpYb9xj8uN6QVNI+JkdnLYmhY9YELKj4vOf96cZiX2AtKDAOXqB1hscDVLHrMrtl9xsq6uLyZ+fsZdeCiel1BU2S2YkaSbHhk7eCF1d7zPvn9Vj1ySc2MRFn8dsXOYmXJPe27T3b3mnylOMz5KGfCt2rtOhNHqJYLniy+n1UTEFn34F/Pa87weBzmXLxvHBWncj0LK0sXgR1Y9JhdnXVY6bm7rF0BBwBQRjhyjRoeq3Qfi9ovZiIzV8lfV0pxwvnV4TCHMqKDVyj/mGYhWNQ7zGJ6kvzaQ9vrp10vksZhjtEEJWWGsE3qvgs6nIkjNotugdXz0hR/PZP6485fNQ5LquVMbrFuYlIzLxZBjrMYEyPLL1Z9qveczXVx4kk4LKlWMCf+1C/NVfqEtS+BO9aJY9kW6b+gNnxj44GLmnLPeSJN7HgkDksYBipq6cv3qW2nNJFblOPiG3zD5DZZ9AuuGx1TH5TWsCK/Ka9YfeWBvrKOluxKlBvj2TisxkRDfRPzpsp076XhcbnxxYfWel1pqm2gpbn/Kc10QRwkQoXgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgwYbgIMGG4CDBhuAgAVz+Dx5vcv0pzRH9AAAAAElFTkSuQmCC" width="106" height="106" alt="" />
             <span class="spark"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"></path></svg></span><i></i><i></i>
           </div>
         </div>
         <h1 id="title">Harness 办公助手</h1>
         <p class="tagline">读文档、做纪要、分析表格、写周报</p>
         <div class="desktop-qr">
-          <img src="/harness-office/Harness-Download-QR.png" width="188" height="188" alt="扫码打开同一个手机安装页" />
+          <img loading="lazy" src="/harness-office/Harness-Download-QR.png" width="188" height="188" alt="扫码打开同一个手机安装页" />
           <div>
             <strong>用手机扫码下载</strong>
             <p>自动匹配 iPhone 或安卓</p>
@@ -56,7 +1301,7 @@
       <section class="installer" aria-labelledby="download-title">
         <div class="panel-heading">
           <h2 id="download-title">手机下载安装</h2>
-          <span>版本 1.1.1</span>
+          <span>版本 1.1.2</span>
         </div>
         <div class="hint" id="hint" hidden>
           <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,88v16H40V88Zm0,112H40V120H184v80Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"></path></svg>
@@ -81,7 +1326,7 @@
             ><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg>
           </a>
           <a href="/harness-office/Harness-Android.apk" data-choice="android" class="choice">
-            <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,80.67c-.74-.74-1.49-1.46-2.24-2.17l24.84-24.84a8,8,0,0,0-11.32-11.32l-26,26a111.43,111.43,0,0,0-128.55.19L37.66,42.34A8,8,0,0,0,26.34,53.66L51.4,78.72A113.38,113.38,0,0,0,16,161.13V184a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160A111.25,111.25,0,0,0,207.06,80.67ZM92,160a12,12,0,1,1,12-12A12,12,0,0,1,92,160Zm72,0a12,12,0,1,1,12-12A12,12,0,0,1,164,160Z"></path></svg><span><b>安卓</b><small>APK 安装包 · 5.3 MB</small></span
+            <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,80.67c-.74-.74-1.49-1.46-2.24-2.17l24.84-24.84a8,8,0,0,0-11.32-11.32l-26,26a111.43,111.43,0,0,0-128.55.19L37.66,42.34A8,8,0,0,0,26.34,53.66L51.4,78.72A113.38,113.38,0,0,0,16,161.13V184a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160A111.25,111.25,0,0,0,207.06,80.67ZM92,160a12,12,0,1,1,12-12A12,12,0,0,1,92,160Zm72,0a12,12,0,1,1,12-12A12,12,0,0,1,164,160Z"></path></svg><span><b>安卓</b><small>APK 安装包 · 5.2 MB</small></span
             ><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg>
           </a>
         </div>
@@ -139,7 +1384,7 @@
               download="Harness-Android.apk"
               ><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"></path></svg>下载安卓安装包</a
             >
-            <p class="meta">APK · 5.3 MB · 版本 1.1.1</p>
+            <p class="meta">APK · 5.2 MB · 版本 1.1.2</p>
             <ol aria-label="安卓安装步骤">
               <li>
                 <b>1</b>
@@ -167,7 +1412,7 @@
               <summary>核对安装包<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary>
               <p>应用标识为 dev.dsh.phone，使用本地签名。安装受限时可直接使用网页版。</p>
               <p>文件 SHA-256</p>
-              <code>f78c395c72fc0dc11aee733ddd784e4c3ae0b5f0504487899e6609d1e6b0d663</code>
+              <code>3fd80298be4b3db0e14ef2cf92825a23561e05869af41859ef0d000a443bc467</code>
             </details>
           </div>
         </div>
