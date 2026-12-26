@@ -5,9 +5,17 @@
   const scriptURL = document.currentScript.src
   function enableProfile() {
     const link = document.querySelector('#ios-file, a.primary[href$=".mobileconfig"]')
-    if (!link || !('serviceWorker' in navigator) || !/\/(download|iphone)\/$/.test(location.pathname))
+    if (
+      !link ||
+      !('serviceWorker' in navigator) ||
+      !/\/(download|iphone)\/$/.test(location.pathname)
+    )
       return
     const script = new URL('profile-file.js', scriptURL)
+    // Change the worker URL only when the file handler or profile changes.
+    // Re-registering an unchanged URL can reuse an earlier handler.
+    const revision = new URL(scriptURL).searchParams.get('v')
+    if (revision && /^[a-f0-9]{14}$/.test(revision)) script.searchParams.set('v', revision)
     const apply = () => {
       if (navigator.serviceWorker.controller?.scriptURL === script.href) {
         link.href = new URL('Harness-iPhone.mobileconfig', location.href).href

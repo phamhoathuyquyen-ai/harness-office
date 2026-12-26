@@ -1,4 +1,4 @@
-const config={"version":"b477cc05149d1f","precache":["/index.html","/assets/index-C0LOfuLe.js"],"optional":["/apple-touch-icon.png","/DeepSeek-LICENSE.txt","/icon-192.png","/icon-512.png","/manifest.webmanifest","/mask-512.png","/assets/base-B8dJYOdS.js","/assets/browser-cDWdJPM8.js","/assets/dist-BUHcCtBw.js","/assets/esm-CBPa-glu.js","/assets/esm-DC5kNEw4.js","/assets/esm-DmAzp4Oa.js","/assets/esm-Ds1jgj4V.js","/assets/export-M4u3PhJw.js","/assets/index-CfuT2dxY.css","/assets/Markdown-DpilizGh.js","/assets/native-BfdpjcMm.js","/assets/pdf-aRTlPIr3.js","/assets/pdf.worker.min-Dr1KORA9.js","/assets/pdf.worker.min-SsA2sucw.js","/assets/read-C_OdL7T7.js","/assets/web-4Qgv4vsP.js","/assets/web-C0t4xBgg.js","/assets/web-C0yyOuc8.js","/assets/web-CdONWVaX.js"]};
+const config={"version":"d9e1ef8438cc2e","precache":["/index.html","/assets/index-BOQ6TFwL.js"],"optional":["/apple-touch-icon.png","/DeepSeek-LICENSE.txt","/icon-192.png","/icon-512.png","/manifest.webmanifest","/mask-512.png","/assets/base-CeAtvFxE.js","/assets/browser-cDWdJPM8.js","/assets/dist-BUHcCtBw.js","/assets/esm-BhkSGimR.js","/assets/esm-Cow2obDs.js","/assets/esm-CXVJNPrm.js","/assets/esm-DP8uZGP4.js","/assets/export-5Mws4KJZ.js","/assets/index-CfuT2dxY.css","/assets/Markdown-DM78xGa1.js","/assets/native-CL_p_8VD.js","/assets/pdf-aRTlPIr3.js","/assets/pdf.worker.min-Dr1KORA9.js","/assets/pdf.worker.min-SsA2sucw.js","/assets/read-HAYk3i3l.js","/assets/web-2ZekN1YI.js","/assets/web-8GSSr5PQ.js","/assets/web-BV9FP9NA.js","/assets/web-fChNepay.js"]};
 // Per-project cache. Do not fetch any optional features until they are used.
 const rootURL = new URL(self.registration.scope)
 const prefix = 'harness:' + rootURL.pathname + ':'
@@ -11,12 +11,20 @@ self.addEventListener('install', (event) =>
       await Promise.all(
         config.precache.map(async (name) => {
           const href = fileURL(name)
-          const response = await fetch(href, {
+          const address = name === '/index.html' ? href + '?v=' + config.version : href
+          const response = await fetch(address, {
             cache: name === '/index.html' ? 'no-cache' : 'force-cache',
             credentials: 'omit',
           })
           if (!response.ok || new URL(response.url).origin !== rootURL.origin)
             throw Error('Could not save required app asset')
+          if (
+            name === '/index.html' &&
+            !(await response.clone().text()).includes(
+              'name="harness-build" content="' + config.version + '"',
+            )
+          )
+            throw Error('Office page and worker belong to different releases')
           await cache.put(href, response)
         }),
       )
