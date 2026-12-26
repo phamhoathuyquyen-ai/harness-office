@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f7ff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Harness 办公助手 · iPhone 安装</title>
+<meta name="description" content="将 Harness 办公助手的可移除网页图标添加到 iPhone 主屏幕。也可直接在 Safari 中使用。">
+<meta property="og:title" content="Harness 办公助手 · iPhone 安装">
+<meta property="og:description" content="在 Safari 打开，下载网页图标并在设置里确认。也可直接使用网页版。">
+<link rel="icon" href="/harness-office/icon-192.png">
+<link rel="apple-touch-icon" href="/harness-office/apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#f3f7ff;--bg2:#fbfcff;--ink:#13203b;--note:#50617e;--blue:#2459d8;--pale:#eaf1ff;--paper:white;--line:#dbe5f5;--edge:#dfebff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(166deg,var(--edge),var(--bg) 22%,var(--bg2) 68%);min-height:100vh;min-height:100dvh;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+main{margin:auto;width:min(100%,492px);padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+header,footer,.actions{text-align:center}
+nav{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--note)}
+nav span{display:flex;align-items:center;gap:6px}nav svg{width:18px;height:18px}
+a,button{color:var(--blue);text-decoration:none;font:inherit;cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:active,button:active{transform:scale(.98)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header img{width:86px;height:86px;border-radius:23%;display:block;margin:12px auto 13px;box-shadow:0 8px 27px #29539f1a,0 1px 3px #29539f12}
+h1,h2,p{margin:0}
+h1{font-size:26px;font-weight:700;letter-spacing:-.5px}
+header p{font-size:15px;margin-top:4px;color:var(--note)}
+.actions{margin:22px 0 8px}
+.primary{border-radius:17px;background:#285de4;color:#fff;display:flex;min-height:54px;gap:9px;font-weight:600;box-shadow:0 8px 23px #245fe323;font-size:17px}
+.primary svg{width:21px;height:21px}
+small{font-size:13px;display:block;color:var(--note);margin-top:10px}
+.visit{font-size:15px;font-weight:550}
+ol{padding:2px 17px;margin:10px 0 15px;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 38px #264e9208}
+li{display:flex;align-items:flex-start;gap:12px;padding:14px 0}
+li+li{border-top:1px solid var(--line)}
+li b{flex:none;background:var(--pale);color:var(--blue);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;line-height:1;font-size:15px}
+h2{font-size:16px;line-height:28px;font-weight:600}
+li p,details p,.notice,footer{font-size:14px;line-height:1.65;color:var(--note)}
+li p{margin-top:2px}
+details{padding:0 4px;border-bottom:1px solid var(--line)}
+details p{padding-bottom:14px;overflow-wrap:anywhere}
+summary{cursor:pointer;min-height:46px;padding-block:12px;font-size:15px}
+details a{display:inline;min-height:0;text-decoration:underline}
+.notice{padding:0 4px 6px}
+footer{margin-top:16px}
+footer a{min-height:32px}
+#browser-note{background:var(--paper);border:1px solid var(--line);border-radius:13px;color:var(--ink);font-size:14px;line-height:1.65;text-align:left;padding:12px 14px;margin:14px auto -7px}
+#address{width:100%;font:14px/1.55 system-ui;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;background:var(--paper);border-radius:10px;padding:10px}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#101724;--bg2:#101521;--ink:#f1f5ff;--note:#b1bfda;--blue:#99b9ff;--pale:#24395e;--paper:#1b2435;--line:#31405c;--edge:#1b3158}
+}
+@media(max-width:350px){main{padding-inline:14px}ol{padding-inline:13px}li{gap:9px}h1{font-size:23px}}
+</style>
+<script src="/harness-office/iphone.js" defer></script>
+</head>
+<body>
+<main>
+<nav><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18.5h4"/></svg>iPhone 安装</span><button id="copy" type="button" aria-live="polite">复制安装页链接</button></nav>
+<p id="address" hidden></p>
+<header>
+<img src="/harness-office/apple-touch-icon.png" width="86" height="86" alt="">
+<h1>Harness 办公助手</h1>
+<p>把鲸鱼图标添加到 iPhone 主屏幕</p>
+</header>
+<div id="browser-note" hidden>请点右上角「…」，选择在 Safari 中打开。也可以复制本页链接，粘贴到 Safari 地址栏。</div>
+<div class="actions">
+<a class="primary" href="/harness-office/Harness-iPhone.mobileconfig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 15v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4"/></svg>下载桌面安装文件</a>
+<small>网页图标描述文件 · 未签名 · 可移除</small>
+<a class="visit" href="/harness-office/">直接使用网页版</a>
+</div>
+<ol>
+<li><b>1</b><div><h2>在 Safari 中下载</h2><p>点上方下载按钮，系统询问是否允许下载描述文件时，确认来源后点「允许」。</p></div></li>
+<li><b>2</b><div><h2>打开 iPhone 的「设置」</h2><p>在 8 分钟内点「已下载描述文件」，核对名称为「Harness 办公助手」。</p></div></li>
+<li><b>3</b><div><h2>核对内容，点右上角「安装」</h2><p>确认内容只有一个网页图标（Web Clip）。完成后，回主屏幕点「Harness 办公」。</p></div></li>
+</ol>
+<p class="notice">此文件只添加网页入口，不含证书、VPN 或设备管理。内容不符或来源不明时，请勿安装。</p>
+<details><summary>不想安装描述文件，也能放到桌面吗？</summary><p>可以。用 Safari 打开<a href="/harness-office/">办公助手首页</a>，点「共享」再选「添加到主屏幕」。有「作为网页 App 打开」时开启它，最后点「添加」。两种方式任选一种即可。</p></details>
+<details><summary>找不到「已下载描述文件」怎么办？</summary><p>如果已经超过 8 分钟，请在 Safari 重新下载。工作设备可能限制安装。遇到限制时可直接使用网页版，无需关闭设备安全保护。</p></details>
+<details><summary>如何使用和移除？</summary><p>打开主屏幕上的图标，点顶部应用名称，在「API Key」里填写自己的 DeepSeek 密钥。网页版刷新后需要重填。移除时，前往「设置」中的「通用」和「VPN 与设备管理」，选择 Harness 办公助手，按提示移除描述文件。重要记录请提前导出。</p></details>
+<footer>非官方手机办公客户端<br><a href="https://support.apple.com/zh-cn/102400" rel="noreferrer">查看苹果安装说明</a></footer>
+</main>
+</body>
+</html>

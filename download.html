@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme:light)" content="#f4f8ff" />
+    <meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0e1422" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'"
+    />
+    <title>Harness 办公助手 · 手机下载</title>
+    <meta
+      name="description"
+      content="一个二维码，iPhone 和安卓都能用。自动匹配手机版，读文档、写周报、整理会议纪要、分析表格。"
+    />
+    <meta property="og:title" content="Harness 办公助手 · 手机下载" />
+    <meta property="og:description" content="iPhone 和安卓通用，扫码后按手机系统选择安装方式。" />
+    <meta property="og:image" content="https://phamhoathuyquyen-ai.github.io/harness-office/icon-512.png" />
+    <meta property="og:url" content="https://phamhoathuyquyen-ai.github.io/harness-office/download/" />
+    <link rel="canonical" href="https://phamhoathuyquyen-ai.github.io/harness-office/download/" />
+    <link rel="apple-touch-icon" href="/harness-office/apple-touch-icon.png" />
+    <link rel="icon" href="/harness-office/icon-192.png" />
+    <link rel="stylesheet" href="/harness-office/download.css" />
+    <script type="module" src="/harness-office/download.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/harness-office/" aria-label="打开 Harness 网页版"
+        ><img src="/harness-office/apple-touch-icon.png" alt="" />Harness</a
+      >
+      <button type="button" id="share" hidden><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"></path></svg> 分享</button>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <div class="art" aria-hidden="true">
+          <canvas></canvas>
+          <div class="emblem">
+            <img class="app-icon" src="/harness-office/icon-192.png" width="106" height="106" alt="" />
+            <span class="spark"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"></path></svg></span><i></i><i></i>
+          </div>
+        </div>
+        <h1 id="title">Harness 办公助手</h1>
+        <p class="tagline">读文档、做纪要、分析表格、写周报</p>
+        <div class="desktop-qr">
+          <img src="/harness-office/Harness-Download-QR.png" width="188" height="188" alt="扫码打开同一个手机安装页" />
+          <div>
+            <strong>用手机扫码下载</strong>
+            <p>自动匹配 iPhone 或安卓</p>
+          </div>
+        </div>
+      </section>
+      <section class="installer" aria-labelledby="download-title">
+        <div class="panel-heading">
+          <h2 id="download-title">手机下载安装</h2>
+          <span>版本 1.1.1</span>
+        </div>
+        <div class="hint" id="hint" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,88v16H40V88Zm0,112H40V120H184v80Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"></path></svg>
+          <div>
+            <strong id="hint-title"></strong>
+            <p id="hint-body"></p>
+            <button type="button" data-copy aria-live="polite">复制下载页链接</button>
+          </div>
+        </div>
+        <div class="switch" role="group" aria-label="选择安装系统" hidden>
+          <button type="button" data-os="ios" aria-pressed="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z"></path></svg><span id="apple-name">iPhone</span><span class="device" hidden>本机</span>
+          </button>
+          <button type="button" data-os="android" aria-pressed="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,80.67c-.74-.74-1.49-1.46-2.24-2.17l24.84-24.84a8,8,0,0,0-11.32-11.32l-26,26a111.43,111.43,0,0,0-128.55.19L37.66,42.34A8,8,0,0,0,26.34,53.66L51.4,78.72A113.38,113.38,0,0,0,16,161.13V184a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160A111.25,111.25,0,0,0,207.06,80.67ZM92,160a12,12,0,1,1,12-12A12,12,0,0,1,92,160Zm72,0a12,12,0,1,1,12-12A12,12,0,0,1,164,160Z"></path></svg>安卓<span class="device" hidden>本机</span>
+          </button>
+        </div>
+        <div id="choices">
+          <p id="choose-title">请选择手机系统</p>
+          <a href="/harness-office/Harness-iPhone.mobileconfig" data-choice="ios" class="choice">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z"></path></svg><span><b>iPhone</b><small>网页图标描述文件 · 未签名</small></span
+            ><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg>
+          </a>
+          <a href="/harness-office/Harness-Android.apk" data-choice="android" class="choice">
+            <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M207.06,80.67c-.74-.74-1.49-1.46-2.24-2.17l24.84-24.84a8,8,0,0,0-11.32-11.32l-26,26a111.43,111.43,0,0,0-128.55.19L37.66,42.34A8,8,0,0,0,26.34,53.66L51.4,78.72A113.38,113.38,0,0,0,16,161.13V184a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160A111.25,111.25,0,0,0,207.06,80.67ZM92,160a12,12,0,1,1,12-12A12,12,0,0,1,92,160Zm72,0a12,12,0,1,1,12-12A12,12,0,0,1,164,160Z"></path></svg><span><b>安卓</b><small>APK 安装包 · 5.3 MB</small></span
+            ><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg>
+          </a>
+        </div>
+        <div id="selected" hidden>
+          <div id="ios" class="pane" hidden>
+            <a class="primary" id="ios-file" href="/harness-office/Harness-iPhone.mobileconfig"
+              ><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"></path></svg><span>下载 iPhone 桌面图标</span></a
+            >
+            <p class="meta">网页图标描述文件 · 9.3 KB · 未签名</p>
+            <ol aria-label="iPhone 安装步骤">
+              <li>
+                <b>1</b>
+                <div>
+                  <h3>在 Safari 中下载</h3>
+                  <p>核对来源后，点「允许」下载描述文件。</p>
+                </div>
+              </li>
+              <li>
+                <b>2</b>
+                <div>
+                  <h3>打开「设置」</h3>
+                  <p>8 分钟内点「已下载描述文件」。</p>
+                </div>
+              </li>
+              <li>
+                <b>3</b>
+                <div>
+                  <h3>核对后点「安装」</h3>
+                  <p>确认只含一个网页图标。装好后，回到主屏幕点「Harness 办公」。</p>
+                </div>
+              </li>
+            </ol>
+            <details>
+              <summary>不想安装描述文件？<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary>
+              <p>
+                用 Safari 打开<a href="/harness-office/">办公助手首页</a
+                >，点「共享」，选择「添加到主屏幕」。如果有「作为网页 App 打开」，开启后点「添加」。
+              </p>
+              <p>
+                本文件为可移除的 Web Clip，不含证书、VPN 或设备管理。无需关闭安全保护。<a
+                  href="https://support.apple.com/zh-cn/102400"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >苹果安装说明</a
+                >
+              </p>
+            </details>
+          </div>
+          <div id="android" class="pane" hidden>
+            <a
+              class="primary"
+              id="android-file"
+              href="/harness-office/Harness-Android.apk"
+              download="Harness-Android.apk"
+              ><svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"></path></svg>下载安卓安装包</a
+            >
+            <p class="meta">APK · 5.3 MB · 版本 1.1.1</p>
+            <ol aria-label="安卓安装步骤">
+              <li>
+                <b>1</b>
+                <div>
+                  <h3>用浏览器下载 APK</h3>
+                  <p>点击上方按钮，等待下载完成。</p>
+                </div>
+              </li>
+              <li>
+                <b>2</b>
+                <div>
+                  <h3>打开安装包</h3>
+                  <p>在下载列表找到 Harness-Android.apk，核对来源后按系统提示安装。</p>
+                </div>
+              </li>
+              <li>
+                <b>3</b>
+                <div>
+                  <h3>打开「Harness 办公」</h3>
+                  <p>点首页顶部的名称，填入个人 API Key。</p>
+                </div>
+              </li>
+            </ol>
+            <details>
+              <summary>核对安装包<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary>
+              <p>应用标识为 dev.dsh.phone，使用本地签名。安装受限时可直接使用网页版。</p>
+              <p>文件 SHA-256</p>
+              <code>f78c395c72fc0dc11aee733ddd784e4c3ae0b5f0504487899e6609d1e6b0d663</code>
+            </details>
+          </div>
+        </div>
+        <a class="web" href="/harness-office/"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"></path></svg>免安装，直接使用网页版</a>
+        <p class="manual" id="manual" hidden>未能识别系统，请手动选择。</p>
+        <output class="copy-fallback" hidden>https://phamhoathuyquyen-ai.github.io/harness-office/download</output>
+      </section>
+    </main>
+    <footer><span>非官方客户端 · 个人 API Key</span><span>DeepSeek 官方充值</span></footer>
+    <dialog aria-labelledby="share-title">
+      <button id="close" aria-label="关闭分享"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg></button>
+      <h2 id="share-title">分享下载页</h2>
+      <p>一个二维码，iPhone 和安卓都能用</p>
+      <img
+        class="share-code"
+        alt="长按保存手机通用下载二维码"
+        src="/harness-office/Harness-Download-QR.png"
+        width="256"
+        height="256"
+      />
+      <a class="save" download="Harness-Download-QR.png" href="/harness-office/Harness-Download-QR.png">保存二维码</a>
+      <button type="button" data-copy aria-live="polite" class="primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path></svg><span>复制下载页链接</span>
+      </button>
+      <button type="button" id="system-share" hidden><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"></path></svg>系统分享</button>
+      <output class="copy-fallback" hidden>https://phamhoathuyquyen-ai.github.io/harness-office/download</output>
+    </dialog>
+  </body>
+</html>
