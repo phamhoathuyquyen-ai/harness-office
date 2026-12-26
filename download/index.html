@@ -408,6 +408,17 @@ details[open] svg {
 details p {
   margin: 4px 0;
 }
+.guide-links {
+  display: flex;
+  gap: 0 18px;
+  flex-wrap: wrap;
+}
+.guide-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 14px;
+}
 details a {
   text-underline-offset: 3px;
   text-decoration: underline;
@@ -1421,7 +1432,10 @@ $(), window.addEventListener("resize", () => {
           <summary>怎么连接自己的飞书？<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary>
           <p>打开办公助手，点输入框上方的「连接飞书」，再点「去飞书连接」。</p>
           <p>安卓安装版在飞书确认文档权限。iPhone 和网页版首次还需确认创建个人应用。请用自己的账号，别转发授权链接。</p>
-          <p><a href="/harness-office/Harness-Feishu.png" target="_blank" rel="noopener noreferrer">看图学会连接飞书</a></p>
+          <div class="guide-links">
+            <a href="/harness-office/Harness-Feishu.png" target="_blank" rel="noopener noreferrer">看图学会连接飞书</a>
+            <a href="/harness-office/Harness-Feishu.mp4" target="_blank" rel="noopener noreferrer">看 40 秒演示</a>
+          </div>
         </details>
         <p class="manual" id="manual" hidden>未能识别系统，请手动选择。</p>
         <output class="copy-fallback" hidden>https://phamhoathuyquyen-ai.github.io/harness-office/download</output>

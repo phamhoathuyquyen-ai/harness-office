@@ -383,6 +383,17 @@ details[open] svg {
 details p {
   margin: 4px 0;
 }
+.guide-links {
+  display: flex;
+  gap: 0 18px;
+  flex-wrap: wrap;
+}
+.guide-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 14px;
+}
 details a {
   text-underline-offset: 3px;
   text-decoration: underline;
