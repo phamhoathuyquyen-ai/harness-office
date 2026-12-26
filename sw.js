@@ -1,4 +1,4 @@
-const config={"version":"5e92ff46073d7b","precache":["/index.html","/assets/index-CwQQz4JI.js"],"optional":["/apple-touch-icon.png","/DeepSeek-LICENSE.txt","/icon-192.png","/icon-512.png","/manifest.webmanifest","/mask-512.png","/assets/base-C1W1WboD.js","/assets/browser-cDWdJPM8.js","/assets/dist-BUHcCtBw.js","/assets/esm-Ckn9ix09.js","/assets/esm-CyEbLWPT.js","/assets/esm-EeqzofbQ.js","/assets/esm-tpmUuVzU.js","/assets/export-BRH7UKoT.js","/assets/index-CfuT2dxY.css","/assets/Markdown-Dy7tTIvg.js","/assets/native-Bk-b9TOn.js","/assets/pdf-aRTlPIr3.js","/assets/pdf.worker.min-Dr1KORA9.js","/assets/pdf.worker.min-SsA2sucw.js","/assets/read-CdhFpPIP.js","/assets/web-CtLTwVUg.js","/assets/web-DAprtS5i.js","/assets/web-DRbFaK3o.js","/assets/web-Ug-RVfva.js"]};
+const config={"version":"b477cc05149d1f","precache":["/index.html","/assets/index-C0LOfuLe.js"],"optional":["/apple-touch-icon.png","/DeepSeek-LICENSE.txt","/icon-192.png","/icon-512.png","/manifest.webmanifest","/mask-512.png","/assets/base-B8dJYOdS.js","/assets/browser-cDWdJPM8.js","/assets/dist-BUHcCtBw.js","/assets/esm-CBPa-glu.js","/assets/esm-DC5kNEw4.js","/assets/esm-DmAzp4Oa.js","/assets/esm-Ds1jgj4V.js","/assets/export-M4u3PhJw.js","/assets/index-CfuT2dxY.css","/assets/Markdown-DpilizGh.js","/assets/native-BfdpjcMm.js","/assets/pdf-aRTlPIr3.js","/assets/pdf.worker.min-Dr1KORA9.js","/assets/pdf.worker.min-SsA2sucw.js","/assets/read-C_OdL7T7.js","/assets/web-4Qgv4vsP.js","/assets/web-C0t4xBgg.js","/assets/web-C0yyOuc8.js","/assets/web-CdONWVaX.js"]};
 // Per-project cache. Do not fetch any optional features until they are used.
 const rootURL = new URL(self.registration.scope)
 const prefix = 'harness:' + rootURL.pathname + ':'
@@ -51,7 +51,10 @@ self.addEventListener('fetch', (event) => {
     !/^\/cmaps\/[\w.-]+\.bcmap$/.test(path)
   )
     return
-  if (isPage && u.searchParams.has('reload')) return
+  // A known version can still start offline. A link for another release must
+  // pass through to the network rather than getting this worker's old shell.
+  if (isPage && u.searchParams.has('reload') && u.searchParams.get('reload') !== config.version)
+    return
   const key = fileURL(path)
   event.respondWith(
     (async () => {

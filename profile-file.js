@@ -1,9 +1,23 @@
 // This worker serves one user-requested local file with Apple's profile MIME type.
-// Nothing is installed on load, and no other requests are intercepted.
+// Only the download page itself is revalidated. Keep all app data untouched.
 const file = new URL('Harness-iPhone.mobileconfig', self.registration.scope)
+const scope = new URL(self.registration.scope)
 self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()))
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()))
 self.addEventListener('fetch', (event) => {
+  const req = event.request
+  if (req.method === 'GET' && req.mode === 'navigate' && scope.pathname.endsWith('/download/')) {
+    const url = new URL(req.url)
+    if (
+      url.origin === scope.origin &&
+      [scope.pathname, scope.pathname + 'index.html'].includes(url.pathname)
+    ) {
+      event.respondWith(
+        fetch(req, { cache: 'no-cache' }).catch(() => fetch(req, { cache: 'force-cache' })),
+      )
+      return
+    }
+  }
   if (event.request.method !== 'GET' || event.request.url !== file.href) return
   event.respondWith(
     (async () => {

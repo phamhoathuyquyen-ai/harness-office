@@ -439,17 +439,16 @@ function({ userAgent: e = "", platform: t = "", userAgentData: n = {}, maxTouchP
 	};
 })(navigator), z = matchMedia("(prefers-reduced-motion: reduce)"), B = (e) => document.querySelector(e), V = (e) => [...document.querySelectorAll(e)], H = document.querySelector("link[rel=\"canonical\"]").href;
 function r() {
-	let e = document.documentElement.dataset.layout !== "desktop";
-	for (let t of V("a.web, a.brand, .ios-path a, #ios details a:not([target])")) {
-		let n = new URL("./", document.querySelector("link[rel=\"apple-touch-icon\"]").href);
-		t.href = e ? new URL("m/", n).href : n.href;
-	}
+	let e = document.documentElement.dataset.layout !== "desktop", t = new URL("./", document.querySelector("link[rel=\"apple-touch-icon\"]").href), n = e ? new URL("m/", t) : t;
+	n.searchParams.set("reload", document.body.dataset.build);
+	for (let e of V("a.web, a.brand, .ios-path a, #ios details a:not([target])")) e.href = n.href;
+	n.hash = "feishu", B("#connect-feishu").href = n.href;
 }
 r(), window.addEventListener("resize", r);
 var W = B("dialog"), G = V("[data-os]"), K, q;
 function J(e) {
 	if (["ios", "android"].includes(e)) {
-		B("#choices").hidden = !0, B("#selected").hidden = !1, B(".switch").hidden = !1, B("#manual").hidden = !0;
+		B("#choices").hidden = !0, B("#selected").hidden = !1, B(".switch").hidden = !1, B("#manual").hidden = !0, B("#" + e + " .meta").after(B("a.web"));
 		for (let t of G) {
 			let n = t.dataset.os;
 			t.setAttribute("aria-pressed", String(n === e)), t.querySelector(".device").hidden = P !== n, B("#" + n).hidden = n !== e;
