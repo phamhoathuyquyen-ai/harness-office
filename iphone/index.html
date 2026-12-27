@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f7ff">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#f7f9fc">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#0e1118">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>Harness 办公助手 · iPhone 安装</title>
@@ -13,9 +14,9 @@
 <link rel="icon" href="/harness-office/icon-192.png">
 <link rel="apple-touch-icon" href="/harness-office/apple-touch-icon.png">
 <style>
-:root{color-scheme:light dark;--bg:#f3f7ff;--bg2:#fbfcff;--ink:#13203b;--note:#50617e;--blue:#2459d8;--pale:#eaf1ff;--paper:white;--line:#dbe5f5;--edge:#dfebff}
+:root{color-scheme:light dark;--bg:#f6f8fc;--bg2:#fafbfe;--ink:#161a23;--note:#566479;--blue:#115bd2;--pale:#e9f3ff;--paper:white;--line:#e6ebf2;--edge:#deeeff}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(166deg,var(--edge),var(--bg) 22%,var(--bg2) 68%);min-height:100vh;min-height:100dvh;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse 90% 290px at 50% 135px,var(--edge),transparent 90%),var(--bg);min-height:100vh;min-height:100dvh;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
 main{margin:auto;width:min(100%,492px);padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
 header,footer,.actions{text-align:center}
 nav{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--note)}
@@ -49,9 +50,24 @@ footer a{min-height:32px}
 #browser-note{background:var(--paper);border:1px solid var(--line);border-radius:13px;color:var(--ink);font-size:14px;line-height:1.65;text-align:left;padding:12px 14px;margin:14px auto -7px}
 #address{width:100%;font:14px/1.55 system-ui;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;background:var(--paper);border-radius:10px;padding:10px}
 @media(prefers-color-scheme:dark){
- :root{--bg:#101724;--bg2:#101521;--ink:#f1f5ff;--note:#b1bfda;--blue:#99b9ff;--pale:#24395e;--paper:#1b2435;--line:#31405c;--edge:#1b3158}
+ :root{--bg:#0e1118;--bg2:#0e1118;--ink:#f5f6fc;--note:#adb8cc;--blue:#93bdff;--pale:#203658;--paper:#1b202a;--line:#343c4b;--edge:#172b49}
 }
 @media(max-width:350px){main{padding-inline:14px}ol{padding-inline:13px}li{gap:9px}h1{font-size:23px}}
+#copy{min-height:39px;padding:0 13px;background:var(--paper);border:1px solid var(--line);border-radius:22px}
+header img{width:94px;height:94px;margin:22px auto 19px;box-shadow:0 11px 25px #1558c51f,0 2px 6px #264c8012}
+h1{font-size:28px;letter-spacing:-.8px;font-weight:650}
+.primary{border-radius:18px;background:linear-gradient(165deg,#1b6fe2,#1059db)}
+.visit{background:var(--paper);width:100%;border-radius:16px;border:1px solid var(--line);margin-top:15px;min-height:47px;gap:8px}
+ol{border-radius:24px;padding-inline:18px;margin-top:22px}
+summary{color:var(--ink);font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+  .primary,.visit,button{transition:scale .18s cubic-bezier(.19,.76,.19,1)}
+  .primary:active,.visit:active,button:active{scale:.97}
+  header,.actions,ol,details[open] p{animation:rise .34s ease-out backwards}
+  .actions{animation-delay:.04s}
+  ol{animation-delay:.09s}
+}
+@keyframes rise{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 </style>
 <script src="/harness-office/profile-install.js" defer></script>
 <script src="/harness-office/iphone.js" defer></script>

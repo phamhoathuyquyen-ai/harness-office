@@ -177,39 +177,39 @@ function e(e, t) {
 	return () => y[t] ?? n();
 }
 // node_modules/motion-dom/dist/es/utils/supports/scroll-timeline.mjs
-var te = /* @__PURE__ */ e(() => window.ScrollTimeline !== void 0, "scrollTimeline");
+var b = /* @__PURE__ */ e(() => window.ScrollTimeline !== void 0, "scrollTimeline");
 // node_modules/motion-dom/dist/es/animation/keyframes/utils/fill-wildcards.mjs
-function ne(e) {
+function x(e) {
 	for (let t = 1; t < e.length; t++) e[t] ?? (e[t] = e[t - 1]);
 }
 // node_modules/motion-dom/dist/es/animation/waapi/easing/cubic-bezier.mjs
-var b = ([e, t, n, r]) => `cubic-bezier(${e}, ${t}, ${n}, ${r})`, 
+var S = ([e, t, n, r]) => `cubic-bezier(${e}, ${t}, ${n}, ${r})`, 
 // node_modules/motion-dom/dist/es/animation/waapi/easing/supported.mjs
-x = {
+C = {
 	linear: "linear",
 	ease: "ease",
 	easeIn: "ease-in",
 	easeOut: "ease-out",
 	easeInOut: "ease-in-out",
-	circIn: /*@__PURE__*/ b([
+	circIn: /*@__PURE__*/ S([
 		0,
 		.65,
 		.55,
 		1
 	]),
-	circOut: /*@__PURE__*/ b([
+	circOut: /*@__PURE__*/ S([
 		.55,
 		0,
 		1,
 		.45
 	]),
-	backIn: /*@__PURE__*/ b([
+	backIn: /*@__PURE__*/ S([
 		.31,
 		.01,
 		.66,
 		-.59
 	]),
-	backOut: /*@__PURE__*/ b([
+	backOut: /*@__PURE__*/ S([
 		.33,
 		1.53,
 		.69,
@@ -217,7 +217,7 @@ x = {
 	])
 }, 
 // node_modules/motion-dom/dist/es/utils/supports/linear-easing.mjs
-S = /*@__PURE__*/ e(() => {
+w = /*@__PURE__*/ e(() => {
 	try {
 		document.createElement("div").animate({ opacity: 0 }, { easing: "linear(0, 1)" });
 	} catch {
@@ -226,14 +226,14 @@ S = /*@__PURE__*/ e(() => {
 	return !0;
 }, "linearEasing");
 // node_modules/motion-dom/dist/es/animation/waapi/easing/map-easing.mjs
-function C(e, t) {
-	if (e) return typeof e == "function" ? S() ? g(e, t) : "ease-out" : /* @__PURE__ */ c(e) ? b(e) : Array.isArray(e) ? e.map((e) => C(e, t) || x.easeOut) : x[e];
+function T(e, t) {
+	if (e) return typeof e == "function" ? w() ? g(e, t) : "ease-out" : /* @__PURE__ */ c(e) ? S(e) : Array.isArray(e) ? e.map((e) => T(e, t) || C.easeOut) : C[e];
 }
 // node_modules/motion-dom/dist/es/animation/waapi/start-waapi-animation.mjs
-function w(e, t, n, { delay: r = 0, duration: i = 300, repeat: a = 0, repeatType: o, ease: s = "easeOut", times: c } = {}, l) {
+function E(e, t, n, { delay: r = 0, duration: i = 300, repeat: a = 0, repeatType: o, ease: s = "easeOut", times: c } = {}, l) {
 	let u = { [t]: n };
 	c && (u.offset = c);
-	let d = C(s, i);
+	let d = T(s, i);
 	Array.isArray(d) && (u.easing = d);
 	let f = {
 		delay: r,
@@ -246,17 +246,17 @@ function w(e, t, n, { delay: r = 0, duration: i = 300, repeat: a = 0, repeatType
 	return l && (f.pseudoElement = l), m(e, u, f);
 }
 // node_modules/motion-dom/dist/es/animation/waapi/utils/apply-generator.mjs
-function T({ type: e, ...t }) {
-	return typeof e == "function" && "applyToOptions" in e && S() ? e.applyToOptions(t) : (t.duration ??= 300, t.ease ??= "easeOut", t);
+function D({ type: e, ...t }) {
+	return typeof e == "function" && "applyToOptions" in e && w() ? e.applyToOptions(t) : (t.duration ??= 300, t.ease ??= "easeOut", t);
 }
 // node_modules/motion-dom/dist/es/animation/NativeAnimation.mjs
-var E = class extends v {
+var O = class extends v {
 	constructor(e) {
 		if (super(), this.finishedTime = null, this.isStopped = !1, this.manualStartTime = null, !e) return;
 		let { element: t, name: n, keyframes: r, pseudoElement: i, allowFlatten: a = !1, finalKeyframe: o, onComplete: s } = e;
 		this.isPseudoElement = !!i, this.allowFlatten = a, this.options = e, typeof process < "u" && process.env.NODE_ENV !== "production" && U(typeof e.type != "string", "Mini animate() doesn't support \"type\" as a string.", "mini-spring");
-		let c = T(e);
-		this.animation = w(t, n, r, c, i), c.autoplay === !1 && this.animation.pause(), this.animation.onfinish = this.onFinish = () => {
+		let c = D(e);
+		this.animation = E(t, n, r, c, i), c.autoplay === !1 && this.animation.pause(), this.animation.onfinish = this.onFinish = () => {
 			if (this.animation.onfinish = null, this.finishedTime = this.time, !i) {
 				let e = h(r, this.options, o, this.speed);
 				this.updateMotionValue?.(e), (
@@ -332,17 +332,17 @@ var E = class extends v {
 		this.manualStartTime = this.animation.startTime = e;
 	}
 	attachTimeline({ timeline: e, onAttach: t, observe: n }) {
-		return this.allowFlatten && this.animation.effect?.updateTiming({ easing: "linear" }), this.animation.onfinish = this.onFinish = null, e && te() ? (this.animation.timeline = e, t?.(this.animation), a) : n(this);
+		return this.allowFlatten && this.animation.effect?.updateTiming({ easing: "linear" }), this.animation.onfinish = this.onFinish = null, e && b() ? (this.animation.timeline = e, t?.(this.animation), a) : n(this);
 	}
 }, 
 // node_modules/motion-dom/dist/es/animation/utils/active-animations.mjs
-D = /* @__PURE__ */ new WeakMap(), re = (e, t = "") => `${e}:${t}`;
-function ie(e) {
-	let t = D.get(e);
-	return t || (t = /* @__PURE__ */ new Map(), D.set(e, t)), t;
+k = /* @__PURE__ */ new WeakMap(), te = (e, t = "") => `${e}:${t}`;
+function ne(e) {
+	let t = k.get(e);
+	return t || (t = /* @__PURE__ */ new Map(), k.set(e, t)), t;
 }
 // node_modules/motion-dom/dist/es/animation/utils/get-value-transition.mjs
-function O(e, t) {
+function re(e, t) {
 	let n = e?.[t] ?? e?.default ?? e;
 	return n === e ? n : (
 	// node_modules/motion-dom/dist/es/animation/utils/resolve-transition.mjs
@@ -358,10 +358,10 @@ function O(e, t) {
 	})(n, e);
 }
 // node_modules/motion-dom/dist/es/animation/waapi/utils/px-values.mjs
-var k = /* @__PURE__ */ new Set(/* @__PURE__ */ "borderWidth.borderTopWidth.borderRightWidth.borderBottomWidth.borderLeftWidth.borderRadius.borderTopLeftRadius.borderTopRightRadius.borderBottomRightRadius.borderBottomLeftRadius.width.maxWidth.height.maxHeight.top.right.bottom.left.inset.insetBlock.insetBlockStart.insetBlockEnd.insetInline.insetInlineStart.insetInlineEnd.padding.paddingTop.paddingRight.paddingBottom.paddingLeft.paddingBlock.paddingBlockStart.paddingBlockEnd.paddingInline.paddingInlineStart.paddingInlineEnd.margin.marginTop.marginRight.marginBottom.marginLeft.marginBlock.marginBlockStart.marginBlockEnd.marginInline.marginInlineStart.marginInlineEnd.fontSize.backgroundPositionX.backgroundPositionY".split("."));
+var ie = /* @__PURE__ */ new Set(/* @__PURE__ */ "borderWidth.borderTopWidth.borderRightWidth.borderBottomWidth.borderLeftWidth.borderRadius.borderTopLeftRadius.borderTopRightRadius.borderBottomRightRadius.borderBottomLeftRadius.width.maxWidth.height.maxHeight.top.right.bottom.left.inset.insetBlock.insetBlockStart.insetBlockEnd.insetInline.insetInlineStart.insetInlineEnd.padding.paddingTop.paddingRight.paddingBottom.paddingLeft.paddingBlock.paddingBlockStart.paddingBlockEnd.paddingInline.paddingInlineStart.paddingInlineEnd.margin.marginTop.marginRight.marginBottom.marginLeft.marginBlock.marginBlockStart.marginBlockEnd.marginInline.marginInlineStart.marginInlineEnd.fontSize.backgroundPositionX.backgroundPositionY".split("."));
 // node_modules/motion-dom/dist/es/animation/keyframes/utils/apply-px-defaults.mjs
 function A(e, t) {
-	for (let n = 0; n < e.length; n++) typeof e[n] == "number" && k.has(t) && (e[n] = e[n] + "px");
+	for (let n = 0; n < e.length; n++) typeof e[n] == "number" && ie.has(t) && (e[n] = e[n] + "px");
 }
 // node_modules/motion-dom/dist/es/scope/active.mjs
 var j = {};
@@ -395,9 +395,9 @@ var N = /*@__PURE__*/ ((e) => function(t, n, r) {
 				for (let t in n) {
 					let r = n[t];
 					Array.isArray(r) || (r = [r]);
-					let a = { ...O(c, t) };
+					let a = { ...re(c, t) };
 					a.duration &&= /* @__PURE__ */ o(a.duration), a.delay &&= /* @__PURE__ */ o(a.delay);
-					let s = ie(i), l = re(t, a.pseudoElement || ""), u = s.get(l);
+					let s = ne(i), l = te(t, a.pseudoElement || ""), u = s.get(l);
 					u && u.stop(), e.push({
 						map: s,
 						key: l,
@@ -414,11 +414,11 @@ var N = /*@__PURE__*/ ((e) => function(t, n, r) {
 		}(i, e, t, n, r), function(e) {
 			for (let t = 0; t < e.length; t++) {
 				let { unresolvedKeyframes: n, options: r } = e[t], { element: i, name: a, pseudoElement: o } = r;
-				!o && n[0] === null && (n[0] = M(i, a)), ne(n), A(n, a), !o && n.length < 2 && n.unshift(M(i, a)), r.keyframes = n;
+				!o && n[0] === null && (n[0] = M(i, a)), x(n), A(n, a), !o && n.length < 2 && n.unshift(M(i, a)), r.keyframes = n;
 			}
 			let t = [];
 			for (let n = 0; n < e.length; n++) {
-				let { map: r, key: i, options: a } = e[n], o = new E(a);
+				let { map: r, key: i, options: a } = e[n], o = new O(a);
 				r.set(i, o), o.finished.finally(() => r.delete(i)), t.push(o);
 			}
 			return t;
@@ -445,42 +445,76 @@ function r() {
 	n.hash = "connectors", B("#connect-apps").href = n.href, n.hash = "feishu", B("#connect-feishu").href = n.href;
 }
 r(), window.addEventListener("resize", r);
-var W = B("dialog"), G = V("[data-os]"), K, q;
-function J(e) {
+var W = B("dialog"), G = V("[data-os]"), K, q, J;
+function Y(e) {
 	if (["ios", "android"].includes(e)) {
-		B("#choices").hidden = !0, B("#selected").hidden = !1, B(".switch").hidden = !1, B("#manual").hidden = !0, B("#" + e + " .meta").after(B("a.web"));
+		B("#choices").hidden = !0, B("#selected").hidden = !1, B(".switch").dataset.active = e, B(".switch").hidden = !1, B("#manual").hidden = !0, B("#" + e + " .meta").after(B("a.web"));
 		for (let t of G) {
 			let n = t.dataset.os;
 			t.setAttribute("aria-pressed", String(n === e)), t.querySelector(".device").hidden = P !== n, B("#" + n).hidden = n !== e;
 		}
-		F && (B("#hint").hidden = !1, B("#hint-title").textContent = "请用" + (e === "ios" ? " Safari " : "系统浏览器") + "打开下载页", B("#hint-body").textContent = (I ? "点微信右上角「…」，" : "点右上角菜单，") + "选择「在浏览器打开」，也可以复制链接后粘贴到浏览器。"), e !== K && !z.matches && N(B("#" + e), {
-			opacity: [.55, 1],
-			transform: ["translateY(5px)", "translateY(0)"]
-		}, { duration: .2 }), K = e;
+		if (F && (B("#hint").hidden = !1, B("#hint-title").textContent = "请用" + (e === "ios" ? " Safari " : "系统浏览器") + "打开下载页", B("#hint-body").textContent = (I ? "点微信右上角「…」，" : "点右上角菜单，") + "选择「在浏览器打开」，也可以复制链接后粘贴到浏览器。"), e !== K && !z.matches) {
+			q?.cancel();
+			let t = K ? e === "android" ? 10 : -10 : 0;
+			q = N(B("#" + e), {
+				opacity: [.56, 1],
+				transform: ["translateX(" + t + "px)", "translateX(0px)"]
+			}, {
+				duration: .24,
+				ease: [
+					.18,
+					.83,
+					.21,
+					1
+				]
+			});
+		}
+		K = e;
 	}
 }
-t && (B("#apple-name").textContent = "iPad", B("#ios-file span").textContent = "下载 iPad 桌面图标"), P ? J(P) : n ? (B("#choose-title").textContent = "鸿蒙系统请先确认是否支持安卓 APK", B("#manual").textContent = "不兼容 APK 的机型可以直接使用网页版。", B("#manual").hidden = !1) : matchMedia("(max-width: 760px)").matches && (B("#choose-title").textContent = "未识别出手机系统，请手动选择");
+t && (B("#apple-name").textContent = "iPad", B("#ios-file span").textContent = "下载 iPad 桌面图标"), P ? Y(P) : n ? (B("#choose-title").textContent = "鸿蒙系统请先确认是否支持安卓 APK", B("#manual").textContent = "不兼容 APK 的机型可以直接使用网页版。", B("#manual").hidden = !1) : matchMedia("(max-width: 760px)").matches && (B("#choose-title").textContent = "未识别出手机系统，请手动选择");
 for (let e of V("[data-choice]")) e.addEventListener("click", (t) => {
-	t.ctrlKey || t.metaKey || t.shiftKey || t.altKey || t.button !== 0 || (t.preventDefault(), J(e.dataset.choice), B("[data-os=\"" + e.dataset.choice + "\"]").focus({ preventScroll: !0 }));
+	t.ctrlKey || t.metaKey || t.shiftKey || t.altKey || t.button !== 0 || (t.preventDefault(), Y(e.dataset.choice), B("[data-os=\"" + e.dataset.choice + "\"]").focus({ preventScroll: !0 }));
 });
-for (let e of G) e.addEventListener("click", () => J(e.dataset.os));
+for (let e of G) e.addEventListener("click", () => Y(e.dataset.os));
 for (let e of V(".pane .primary")) e.addEventListener("click", () => {
 	F && B("#hint").scrollIntoView({
 		block: "nearest",
 		behavior: z.matches ? "instant" : "smooth"
 	});
 });
-function Y() {
-	typeof W.close == "function" ? W.close() : W.removeAttribute("open");
+function X() {
+	function e() {
+		typeof W.close == "function" ? W.close() : W.removeAttribute("open"), B(".tide").removeAttribute("data-paused");
+	}
+	if (J?.cancel(), z.matches) {
+		e();
+		return;
+	}
+	J = N(W, {
+		opacity: [1, 0],
+		transform: ["translateY(0px) scale(1)", "translateY(11px) scale(.972)"]
+	}, {
+		duration: .15,
+		ease: "easeIn"
+	});
+	let t = J;
+	t.then(() => {
+		J === t && e();
+	});
 }
-B("#share").hidden = !1, B("#share").addEventListener("click", function() {
-	typeof W.showModal == "function" ? W.showModal() : W.setAttribute("open", ""), z.matches || N(W, {
+W.addEventListener("cancel", (e) => {
+	e.preventDefault(), X();
+}), W.addEventListener("close", () => {
+	B(".tide").removeAttribute("data-paused"), J?.cancel();
+}), B("#share").hidden = !1, B("#share").addEventListener("click", function() {
+	J?.cancel(), B(".tide").toggleAttribute("data-paused", !0), typeof W.showModal == "function" ? W.showModal() : W.setAttribute("open", ""), z.matches || (J = N(W, {
 		opacity: [.6, 1],
 		transform: ["translateY(15px) scale(.98)", "translateY(0) scale(1)"]
-	}, { duration: .24 });
-}), B("#close").addEventListener("click", Y), W.addEventListener("click", (e) => {
+	}, { duration: .24 }));
+}), B("#close").addEventListener("click", X), W.addEventListener("click", (e) => {
 	let t = W.getBoundingClientRect();
-	(e.clientX < t.left || e.clientX > t.right || e.clientY < t.top || e.clientY > t.bottom) && Y();
+	(e.clientX < t.left || e.clientX > t.right || e.clientY < t.top || e.clientY > t.bottom) && X();
 }), navigator.share && (B("#system-share").hidden = !1, B("#system-share").addEventListener("click", async () => {
 	try {
 		await navigator.share({
@@ -488,10 +522,10 @@ B("#share").hidden = !1, B("#share").addEventListener("click", function() {
 			url: H
 		});
 	} catch (e) {
-		e.name !== "AbortError" && X(W);
+		e.name !== "AbortError" && Z(W);
 	}
 }));
-function X(e) {
+function Z(e) {
 	let t = e.querySelector(".copy-fallback");
 	t.hidden = !1, t.textContent = H, t.scrollIntoView({ block: "nearest" });
 	let n = document.createRange();
@@ -505,31 +539,87 @@ for (let e of V("[data-copy]")) {
 		try {
 			await navigator.clipboard.writeText(H), t.textContent = "链接已复制";
 		} catch {
-			X(e.closest("dialog") || B(".installer")), t.textContent = "长按下方网址复制";
+			Z(e.closest("dialog") || B(".installer")), t.textContent = "长按下方网址复制";
 		}
 		clearTimeout(r), r = setTimeout(() => t.textContent = n, 2500);
 	});
 }
-var Z = B("canvas"), Q = Z.getContext("2d");
-function $() {
-	let e = Z.clientWidth, t = Z.clientHeight, n = Math.min(devicePixelRatio || 1, 2);
-	if (e && t && Q) {
-		Z.width = e * n, Z.height = t * n, Q.scale(n, n);
-		for (let n = 0; n < 2; n++) for (let r = 0; r < 18; r++) {
-			let i = r / 18;
-			Q.fillStyle = "rgba(" + (n ? "59,155,251," : "65,107,248,") + (.34 * (1 - i) ** 1.9 + .014) + ")", Q.beginPath();
-			for (let r = 0; r < e; r += 4.1) {
-				let a = n ? 1 - r / e : r / e, o = t * (.57 + .16 * Math.sin(5.6 * a + 1.4 * i - .8) - .26 * Math.exp(-((a - .11) ** 2) / .037) + i * .36 + .025 * Math.sin(a * 14 + n)), s = 1.14 - .59 * i;
-				Q.moveTo(r + s, o), Q.arc(r, o, s, 0, 6.2832);
-			}
-			Q.fill();
-		}
+(
+// src/tide.ts
+function(e) {
+	let t = e?.querySelector(".whale"), n = t?.querySelector(".whale-rise");
+	if (!e || !t || !n) return;
+	let r = e.querySelectorAll(".water>i"), i = e.querySelectorAll(".droplets>i"), a = matchMedia("(prefers-reduced-motion: reduce)"), o = [];
+	function s() {
+		for (let e of o) e.cancel();
+		o = [];
 	}
-}
-$(), window.addEventListener("resize", () => {
-	clearTimeout(q), q = setTimeout($, 100);
-}), z.matches || N(B(".emblem"), { transform: [
-	"translateY(7px) scale(.96)",
-	"translateY(-3px) scale(1.015)",
-	"translateY(0) scale(1)"
-] }, { duration: .62 });
+	function c() {
+		s(), a.matches || document.documentElement.hasAttribute("data-still") || (o.push(N(n, { transform: [
+			"translateY(0) rotate(0) scale(1)",
+			"translateY(3%) rotate(-2deg) scale(1.025,.95)",
+			"translateY(-21%) rotate(10deg) scale(1)",
+			"translateY(-9%) rotate(3deg) scale(1)",
+			"translateY(4%) rotate(-4deg) scale(1.02,.96)",
+			"translateY(0) rotate(0) scale(1)"
+		] }, {
+			duration: .78,
+			times: [
+				0,
+				.095,
+				.395,
+				.57,
+				.73,
+				1
+			],
+			ease: "easeInOut"
+		})), r.forEach((e, t) => {
+			o.push(N(e, {
+				transform: [
+					"scale(.93)",
+					"scale(.79)",
+					"scale(1.07)",
+					"scale(1)"
+				],
+				opacity: [
+					1,
+					.54,
+					1,
+					.98
+				]
+			}, {
+				duration: .92,
+				delay: t * .048,
+				ease: "easeOut"
+			}));
+		}), i.forEach((e, t) => {
+			let n = t === 0 ? -8 : t === 1 ? 5 : 12;
+			o.push(N(e, { transform: [
+				"translate(0,0) scale(1)",
+				"translate(" + n + "px,-" + (8 + t * 6) + "px) scale(1.14)",
+				"translate(0,0) scale(1)"
+			] }, {
+				duration: .83,
+				delay: .04 * t,
+				ease: "easeOut"
+			}));
+		}));
+	}
+	return t.addEventListener("click", c), a.addEventListener("change", s), window.addEventListener("harness-motion-off", s), document.addEventListener("visibilitychange", s), () => {
+		s(), window.removeEventListener("harness-motion-off", s), t.removeEventListener("click", c), a.removeEventListener("change", s), document.removeEventListener("visibilitychange", s);
+	};
+})(B(".tide"));
+var Q = matchMedia("(prefers-color-scheme: dark)"), $ = () => B(".tide").toggleAttribute("data-night", Q.matches);
+$(), Q.addEventListener("change", $);
+for (let e of V("details")) e.addEventListener("toggle", () => {
+	if (e.open && !z.matches) for (let t of e.querySelectorAll(":scope > :not(summary)")) N(t, {
+		opacity: [0, 1],
+		transform: ["translateY(-3px)", "translateY(0px)"]
+	}, {
+		duration: .19,
+		ease: "easeOut"
+	});
+});
+z.addEventListener("change", () => {
+	z.matches && (q?.cancel(), J?.cancel());
+});
