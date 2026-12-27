@@ -442,7 +442,7 @@ function r() {
 	let e = document.documentElement.dataset.layout !== "desktop", t = new URL("./", document.querySelector("link[rel=\"apple-touch-icon\"]").href), n = e ? new URL("m/", t) : t;
 	n.searchParams.set("reload", document.body.dataset.build);
 	for (let e of V("a.web, a.brand, .ios-path a, #ios details a:not([target])")) e.href = n.href;
-	n.hash = "feishu", B("#connect-feishu").href = n.href;
+	n.hash = "connectors", B("#connect-apps").href = n.href, n.hash = "feishu", B("#connect-feishu").href = n.href;
 }
 r(), window.addEventListener("resize", r);
 var W = B("dialog"), G = V("[data-os]"), K, q;

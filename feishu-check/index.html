@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="robots" content="noindex"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-UXo6/6hnMsDmBBN6UNj38EKZ9zCU/NUMPVG2ulYTIbE='; connect-src https://open.feishu.cn https://accounts.feishu.cn https://mcp.feishu.cn https://harness-office-feishu-518.phamhoathuyquyen.workers.dev https://harness-office-connect-518.pages.dev https://onrender.com https://netlify.app https://edgeone.app https://vercel.app https://render.com https://www.netlify.com https://netlify.com https://vercel.com https://www.vercel.com https://edgeone.ai https://www.edgeone.ai">
-<title>飞书连接检测 · Harness 办公助手</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-d7egGqLEyDcmtLjse+Xwq0/FEDQVDePD9o41frgjsxE='; connect-src https://open.feishu.cn https://accounts.feishu.cn https://mcp.feishu.cn https://harness-office-feishu-518.phamhoathuyquyen.workers.dev https://harness-office-connect-518.pages.dev https://harness-office-apps-518.pages.dev">
+<title>办公连接器检测 · Harness 办公助手</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#e7f0ff,#f8faff 42%);font:16px/1.6 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;color:#14253d;min-height:100vh}
 main{max-width:500px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 19px 35px}
@@ -21,16 +21,17 @@ button:disabled{opacity:.62}button+button,a{background:#e7efff;color:#254fba}
 </head>
 <body><main>
 <small>Harness 办公助手</small>
-<h1>飞书连接检测</h1>
+<h1>办公连接器检测</h1>
 <p>点一次，约 10 秒。只测试公开地址和连接服务，不登录，不读取聊天、密钥或文档。结果只显示在本机。</p>
 <button id="start">开始检测</button>
 <section id="report" hidden></section>
 <p id="message" role="status"></p>
 <button id="copy" hidden>复制检测结果</button>
 <p id="detail" hidden></p>
-<a href="/harness-office/m/?reload=1#feishu">回办公助手连接飞书</a>
-<p>候选线路仅检测服务商的公共首页，能访问首页不代表已完成授权。如果要反馈，发这页的结果即可，请勿发授权链接或验证码。</p>
+<a href="/harness-office/m/?reload=1#feishu">回到个人飞书</a>
+<a href="/harness-office/m/?reload=1#connectors">回到全部连接器</a>
+<p>检测只说明能否连上服务。是否可以授权，需要在各应用的确认页核对。如果要反馈，发这页的结果即可，请勿发授权链接或验证码。</p>
 </main>
-<script>(function(){var e=[[`飞书官网`,`https://open.feishu.cn/page/launcher`],[`飞书登录`,`https://accounts.feishu.cn/.well-known/oauth-authorization-server/mcp`],[`飞书文档`,`https://mcp.feishu.cn/.well-known/oauth-protected-resource/mcp`],[`原线路 A`,`https://harness-office-feishu-518.phamhoathuyquyen.workers.dev/health`],[`备用线路 B`,`https://harness-office-connect-518.pages.dev/health`,!0],[`候选 C · Render`,`https://onrender.com/`],[`候选 D · Netlify`,`https://netlify.app/`],[`候选 E · EdgeOne`,`https://edgeone.app/`],[`候选 F · Vercel`,`https://vercel.app/`]],t=e=>document.getElementById(e),n=t(`start`),r=t(`copy`),i=t(`report`),a=t(`message`),o=t(`detail`),s=``;async function c([e,t,n],r){let i=Date.now(),a=new AbortController,o=setTimeout(()=>a.abort(),10500);try{let e=await fetch(t,{method:n?`GET`:`HEAD`,credentials:`omit`,referrerPolicy:`no-referrer`,cache:`no-store`,mode:n?`cors`:`no-cors`,signal:a.signal});if(n){let t=await e.json();if(!e.ok||!t.ready||t.service!==`harness-office-feishu`)throw Error()}else e.body&&await e.body.cancel().catch(()=>{});return r.textContent=`有响应 · `+((Date.now()-i)/1e3).toFixed(1)+` 秒`,r.className=`ok`,!0}catch{return r.textContent=a.signal.aborted?`超时`:`无法连接`,r.className=`fail`,!1}finally{clearTimeout(o)}}n.onclick=async()=>{if(n.disabled)return;n.disabled=!0,n.textContent=`检测中…`,i.textContent=``,i.hidden=!1,a.textContent=``,r.hidden=!0,o.hidden=!0,r.textContent=`复制检测结果`;let t=e.map(([e])=>{let t=document.createElement(`div`),n=document.createElement(`b`),r=document.createElement(`span`);return n.textContent=e,r.textContent=`检测中…`,t.append(n,r),i.appendChild(t),r}),l=await Promise.all(e.map((e,n)=>c(e,t[n])));s=e.map(([e],n)=>e+` `+t[n].textContent).join(`
-`),o.textContent=s,a.textContent=!l[0]||!l[1]?`飞书官网或登录入口暂时没有响应。`:l[3]||l[4]?`至少有一条线路能响应。请回到办公助手继续。`:`飞书可以打开，但两条连接线路都没有响应。`,r.hidden=!1,n.disabled=!1,n.textContent=`重新检测`},r.onclick=async()=>{try{await navigator.clipboard.writeText(s),r.textContent=`已复制，粘贴回来即可`}catch{o.hidden=!1,r.textContent=`长按下方文字复制`}}})();</script>
+<script>(function(){var e=[[`飞书官网`,`https://open.feishu.cn/page/launcher`],[`飞书登录`,`https://accounts.feishu.cn/.well-known/oauth-authorization-server/mcp`],[`飞书文档`,`https://mcp.feishu.cn/.well-known/oauth-protected-resource/mcp`],[`原线路 A`,`https://harness-office-feishu-518.phamhoathuyquyen.workers.dev/health`],[`备用线路 B`,`https://harness-office-connect-518.pages.dev/health`,!0],[`其他三个连接器`,`https://harness-office-apps-518.pages.dev/health`,`office`]],t=e=>document.getElementById(e),n=t(`start`),r=t(`copy`),i=t(`report`),a=t(`message`),o=t(`detail`),s=``;async function c([e,t,n],r){let i=Date.now(),a=new AbortController,o=setTimeout(()=>a.abort(),10500);try{let e=await fetch(t,{method:n?`GET`:`HEAD`,credentials:`omit`,referrerPolicy:`no-referrer`,cache:`no-store`,mode:n?`cors`:`no-cors`,signal:a.signal});if(n){let t=await e.json();if(!e.ok||(n===`office`?!t.ok||t.version!==1:!t.ready||t.service!==`harness-office-feishu`))throw Error()}else e.body&&await e.body.cancel().catch(()=>{});return r.textContent=`有响应 · `+((Date.now()-i)/1e3).toFixed(1)+` 秒`,r.className=`ok`,!0}catch{return r.textContent=a.signal.aborted?`超时`:`无法连接`,r.className=`fail`,!1}finally{clearTimeout(o)}}n.onclick=async()=>{if(n.disabled)return;n.disabled=!0,n.textContent=`检测中…`,i.textContent=``,i.hidden=!1,a.textContent=``,r.hidden=!0,o.hidden=!0,r.textContent=`复制检测结果`;let t=e.map(([e])=>{let t=document.createElement(`div`),n=document.createElement(`b`),r=document.createElement(`span`);return n.textContent=e,r.textContent=`检测中…`,t.append(n,r),i.appendChild(t),r}),l=await Promise.all(e.map((e,n)=>c(e,t[n])));s=e.map(([e],n)=>e+` `+t[n].textContent).join(`
+`),o.textContent=s,a.textContent=(!l[0]||!l[1]?`飞书官网或登录入口暂时没有响应。`:l[3]||l[4]?`飞书连接线路有响应。`:`两条飞书连接线路都没有响应。`)+(l[5]?`企业微信、钉钉和腾讯会议的连接服务有响应。`:`其他三个连接器暂时连不上，请换用 Wi-Fi 或手机流量。`),r.hidden=!1,n.disabled=!1,n.textContent=`重新检测`},r.onclick=async()=>{try{await navigator.clipboard.writeText(s),r.textContent=`已复制，粘贴回来即可`}catch{o.hidden=!1,r.textContent=`长按下方文字复制`}}})();</script>
 </body></html>
